@@ -979,3 +979,134 @@
     transform: none;
   }
 }
+
+/* Documentary archive */
+.editorial-home .hero-description {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.85;
+}
+.editorial-home
+  :is(
+    .section-intro > p,
+    .story-copy > p:not(.eyebrow),
+    .category-card p,
+    .steps-grid p,
+    .privacy-list p,
+    .faq-list details > p,
+    .press-card p:not(.press-category, .press-footnote, .report-original-title)
+  ) {
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.8;
+}
+.editorial-home .hero-collage .family-photo img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.editorial-home .hero-collage .protest-photo img {
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+.record-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.editorial-home .record-grid .press-card,
+.documentary-grid figure,
+.story-photo .documentary-frame {
+  box-shadow:
+    0 12px 32px #251a181c,
+    0 2px 6px #251a1810;
+}
+.documentary-gallery {
+  background: #25282b;
+  color: #fff;
+}
+.documentary-gallery .eyebrow {
+  color: #ff8888;
+}
+.documentary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.documentary-grid figure {
+  background: #fffdf8;
+  color: #25282b;
+}
+.documentary-grid figcaption {
+  padding: 16px;
+  font-size: 14px;
+}
+.documentary-frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.documentary-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-card {
+    transition: box-shadow 240ms ease;
+  }
+  @media (hover: hover) {
+    .editorial-home .motion-card:hover {
+      box-shadow: 0 19px 42px #251a1833;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .motion-card {
+      animation: archive-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    .documentary-frame img {
+      animation: archive-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+@keyframes archive-enter {
+  from {
+    opacity: 0.65;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes archive-drift {
+  from {
+    transform: scale(1.13) translateY(-4%);
+  }
+  to {
+    transform: scale(1.13) translateY(4%);
+  }
+}
+@media (max-width: 767px) {
+  .documentary-grid,
+  .record-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .documentary-grid {
+    gap: 20px;
+  }
+  .editorial-home .hero-collage {
+    height: clamp(325px, 88vw, 515px);
+  }
+  .editorial-home .hero-collage .family-photo {
+    top: 25px;
+    width: 92%;
+  }
+  .editorial-home .hero-collage .protest-photo {
+    bottom: 22px;
+  }
+  .editorial-home .editorial-button {
+    min-height: 48px;
+    font-size: 15px;
+  }
+}

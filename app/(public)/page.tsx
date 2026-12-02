@@ -17,29 +17,83 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import familyPhoto from "@/public/images/editorial/family-voa-2016.jpg";
-import protestPhoto from "@/public/images/editorial/student-protest-2024.jpg";
+import demolition from "@/public/images/editorial/dhanmondi-demolition.webp";
+import aftermath from "@/public/images/editorial/dhanmondi-aftermath.webp";
+import lalmonirhat from "@/public/images/editorial/lalmonirhat-protest.webp";
 
 export const metadata: Metadata = {
-  title: "প্যান্ডেকোরা — আপনার অভিজ্ঞতা, আপনার কণ্ঠ",
+  title: "প্যান্ডেকোরা | ৫ আগস্ট ২০২৪ থেকে সহিংসতার নথি",
   description:
-    "গুম, সহিংসতা, হুমকি বা হয়রানির ঘটনা ও প্রমাণ নথিভুক্ত করুন। নাম প্রকাশ না করেও রিপোর্ট জমা দিন এবং গোপন কোডে তার অবস্থা জানুন।",
+    "৫ আগস্ট ২০২৪ থেকে বাংলাদেশে রাজনৈতিক সহিংসতা, হত্যাকাণ্ড, অবিচার ও চাঁদাবাজির ঘটনাগুলো পড়ুন। নিজের জানা ঘটনাও প্রমাণসহ জানান।",
 };
 
-const SOURCES = {
-  family:
-    "https://commons.wikimedia.org/wiki/File:Forced_disappearance-bangladesh-1.jpg",
-  protest:
-    "https://commons.wikimedia.org/wiki/File:1._Quota_reform_movement_2024_in_Bangladesh.jpg",
-  voa: "https://www.voanews.com/a/enforced-disappearances-rise-in-bangladesh/3574161.html",
-  hrw: "https://www.hrw.org/report/2021/08/16/where-no-sun-can-enter/decade-enforced-disappearances-bangladesh",
-};
+const PHOTOS = [
+  {
+    src: demolition,
+    alt: "ভাঙচুর চলাকালে ধানমন্ডি ৩২ নম্বরের বাড়ি",
+    caption: "ধানমন্ডি ৩২ · ৬ ফেব্রুয়ারি ২০২৫",
+    credit: "FahimHP",
+    license: "CC BY-SA 4.0",
+    file: "Prime_minister_house_in_Dhanmondi_32.jpg",
+  },
+  {
+    src: aftermath,
+    alt: "জুন ২০২৫-এ ধানমন্ডি ৩২ নম্বরে বঙ্গবন্ধু স্মৃতি জাদুঘরের ধ্বংসাবশেষ",
+    caption: "বঙ্গবন্ধু স্মৃতি জাদুঘর · ১৯ জুন ২০২৫",
+    credit: "Faisal Dewan",
+    license: "CC BY-SA 4.0",
+    file: "Destroyed_Dhanmondi_32_in_June_2025.jpg",
+  },
+  {
+    src: lalmonirhat,
+    alt: "লালমনিরহাটে সংখ্যালঘুদের ওপর হামলার প্রতিবাদে সমাবেশ",
+    caption: "লালমনিরহাট · ১১ আগস্ট ২০২৪",
+    credit: "Sristi Sarkar",
+    license: "CC0",
+    file: "Protest_in_Lalmonirhat_2024-08-11_at_3.58.43_PM.jpg",
+  },
+] as const;
+
+const RECORDS = [
+  {
+    category: "রাজনৈতিক প্রতিশোধ",
+    date: "আগস্ট ২০২৪",
+    title: "আওয়ামী লীগের নেতা-কর্মী ও সমর্থকদের ওপর হামলা",
+    text: "জাতিসংঘের মানবাধিকার দপ্তর ৫ আগস্ট ও তার পরের দিনগুলোতে আওয়ামী লীগের নেতা-কর্মী, সমর্থক বলে ধারণা করা ব্যক্তি এবং পুলিশ সদস্যদের ওপর প্রতিশোধমূলক হামলার ঘটনা নথিভুক্ত করেছে। আওয়ামী লীগের দেওয়া নিহত ব্যক্তিদের তালিকার সব ঘটনা জাতিসংঘ স্বাধীনভাবে যাচাই করতে পারেনি।",
+    publisher: "জাতিসংঘের মানবাধিকার দপ্তর",
+    url: "https://www.ecoi.net/en/file/local/2121740/ohchr-fftb-hr-violations-bd.pdf#page=63",
+  },
+  {
+    category: "ভাঙচুর ও অগ্নিসংযোগ",
+    date: "৫–৬ ফেব্রুয়ারি ২০২৫",
+    title: "ধ্বংস করা হয় ধানমন্ডি ৩২ নম্বরের বাড়ি",
+    text: "৫ ফেব্রুয়ারি রাতে ঢাকায় বঙ্গবন্ধু শেখ মুজিবুর রহমানের বাড়িতে ভাঙচুর ও অগ্নিসংযোগ হয়। পরদিন সকালেও ভবনটি ভাঙা হয়। ঘটনাস্থলের ছবি ও বিবরণ প্রকাশ করেছে দ্য ডেইলি স্টার।",
+    publisher: "দ্য ডেইলি স্টার",
+    url: "https://online.thedailystar.net/news/bangladesh/news/pictures-demolition-dhanmondi-32-residence-3817416",
+  },
+  {
+    category: "হত্যাকাণ্ড ও জবাবদিহি",
+    date: "১৬ জুলাই ২০২৫",
+    title: "গোপালগঞ্জে সংঘর্ষ ও গুলিতে প্রাণহানি",
+    text: "এনসিপির কর্মসূচি ঘিরে হামলা, সংঘর্ষ ও গুলির পর গোপালগঞ্জে প্রাণহানি ঘটে। প্রথম আলোর প্রতিবেদনে হাসপাতালের তত্ত্বাবধায়ক জানান, হাসপাতালে আনা চারজন নিহত ব্যক্তির মরদেহের ময়নাতদন্ত হয়নি।",
+    publisher: "প্রথম আলো",
+    url: "https://en.prothomalo.com/bangladesh/local-news/w1xs73rxm5",
+  },
+  {
+    category: "চাঁদাবাজির অভিযোগ",
+    date: "আগস্ট ২০২৪ থেকে",
+    title: "শাহবাগ ও পরীবাগের ব্যবসায়ীদের অভিযোগ",
+    text: "স্থানীয় ব্যবসায়ীরা প্রথম আলোকে জানান, ৫ আগস্টের পর দোকান বন্ধ করে দেওয়া, জোর করে টাকা দাবি এবং টাকা না দিলে হুমকি বা হামলার ঘটনা ঘটেছে। ওষুধের দোকানের এক কর্মীকে মারধরের ঘটনায় মামলার কথাও প্রতিবেদনে এসেছে।",
+    publisher: "প্রথম আলো",
+    url: "https://www.prothomalo.com/bangladesh/crime/7x0t9zqypp",
+  },
+] as const;
 
 const CATEGORIES = [
   {
     number: "০১",
-    title: "গুম, অপহরণ ও খুন",
-    text: "নিখোঁজ হওয়া, তুলে নিয়ে যাওয়া বা প্রাণহানির ঘটনার তথ্য।",
+    title: "হত্যাকাণ্ড ও প্রাণহানি",
+    text: "প্রাণহানি, হত্যার অভিযোগ ও ঘটনার সঙ্গে সংশ্লিষ্ট প্রমাণ।",
   },
   {
     number: "০২",
@@ -147,19 +201,19 @@ export default function HomePage() {
           <div className="editorial-container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow light">
-                <span className="red-dot" /> মানুষের কথা। ঘটনার নথি।
+                <span className="red-dot" /> ৫ আগস্ট ২০২৪ থেকে · বাংলাদেশের
+                ঘটনাপঞ্জি
               </p>
               <h1 id="hero-heading">
-                ঘটনার পেছনে
+                আগস্টের পর
                 <br />
-                মানুষ আছে।
-                <br />
-                <span>তাঁর কথা থাকুক।</span>
+                <span>যা ঘটেছে।</span>
               </h1>
               <p className="hero-description">
-                প্রিয়জন হারানো, গুম, হামলা কিংবা হয়রানি—প্রতিটি অভিজ্ঞতা শোনা
-                জরুরি। যা ঘটেছে, তার বিবরণ ও প্রমাণ এখানে লিখে রাখুন। চাইলে
-                নিজের নাম না জানিয়েও।
+                ৫ আগস্ট ২০২৪ থেকে রাজনৈতিক হামলা, হত্যাকাণ্ড, অবিচার ও
+                চাঁদাবাজির ঘটনাগুলো এক জায়গায়। আওয়ামী লীগের নেতা-কর্মী,
+                সমর্থক ও তাঁদের পরিবারসহ যাঁরা সহিংসতার শিকার হয়েছেন, তাঁদের
+                অভিজ্ঞতা ও প্রমাণ নথিভুক্ত করুন।
               </p>
               <div className="hero-actions">
                 <Link href="/report" className="editorial-button primary">
@@ -178,47 +232,36 @@ export default function HomePage() {
               className="hero-collage"
               aria-label="প্রকাশিত আলোকচিত্র ও প্রতিবেদনের কোলাজ"
             >
-              <span className="collage-index" aria-hidden="true">
-                ছবি · স্মৃতি · সাক্ষ্য
-              </span>
               <figure className="archive-photo family-photo">
-                <span className="photo-tape" aria-hidden="true" />
                 <Image
-                  src={familyPhoto}
-                  alt="গুমের শিকার ছেলের ছবি হাতে বসে আছেন এক মা; ভয়েস অব আমেরিকার আর্কাইভ ছবি"
-                  sizes="(max-width: 640px) 85vw, (max-width: 1023px) 520px, 40vw"
+                  src={demolition}
+                  alt={PHOTOS[0].alt}
+                  sizes="(max-width: 767px) 90vw, 45vw"
                   priority
                   placeholder="blur"
                 />
                 <figcaption>
-                  <span>ছেলের ছবি হাতে এক মা</span>
-                  <span>VOA · ২০১৬</span>
+                  <span>{PHOTOS[0].caption}</span>
+                  <span>FahimHP</span>
                 </figcaption>
               </figure>
               <figure className="archive-photo protest-photo">
                 <Image
-                  src={protestPhoto}
-                  alt="বাংলাদেশের পতাকা হাতে ২০২৪ সালের কোটা সংস্কার আন্দোলনে অংশগ্রহণকারীরা"
-                  sizes="(max-width: 640px) 45vw, 260px"
+                  src={lalmonirhat}
+                  alt={PHOTOS[2].alt}
+                  sizes="(max-width: 767px) 45vw, 260px"
                   placeholder="blur"
                 />
-                <figcaption>জুলাই ২০২৪ · Rayhan Ahmed</figcaption>
+                <figcaption>লালমনিরহাট · আগস্ট ২০২৪</figcaption>
               </figure>
               <a href="#published-stories" className="hero-clipping">
-                <span className="clipping-kicker">
-                  প্রকাশিত প্রতিবেদন / ২০২১
-                </span>
+                <span className="clipping-kicker">নথিভুক্ত ঘটনা</span>
                 <span className="clipping-heading">
-                  গুমের অভিযোগ,
-                  <br />
-                  স্বজনদের অপেক্ষা।
+                  হামলা, প্রাণহানি ও চাঁদাবাজি
                 </span>
                 <span className="clipping-rule" />
                 <span className="clipping-source">
-                  Human Rights Watch
-                  <br />
-                  প্রতিবেদনের সারাংশ{" "}
-                  <ArrowUpRight size={16} aria-hidden="true" />
+                  ঘটনার উৎস পড়ুন <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
               </a>
               <a href="#image-sources" className="collage-credit">
@@ -228,7 +271,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-bottom editorial-container">
-            <span>একটি ঘটনা। একটি পরিবার। একটি অসমাপ্ত গল্প।</span>
+            <span>প্রকাশিত প্রতিবেদনের ভিত্তিতে নির্বাচিত ঘটনা</span>
             <a href="#why-document">
               কেন নথি রাখবেন <ArrowDown size={14} aria-hidden="true" />
             </a>
@@ -267,19 +310,16 @@ export default function HomePage() {
 
         <section id="why-document" className="editorial-section bg-white">
           <div className="editorial-container story-grid">
-            <figure className="story-photo">
-              <Image
-                src={protestPhoto}
-                alt="কোটা সংস্কারের দাবিতে সমবেত মানুষ, ১১ জুলাই ২০২৪"
-                sizes="(max-width: 767px) 100vw, 48vw"
-                placeholder="blur"
-              />
-              <figcaption>
-                <span>বাংলাদেশ, ১১ জুলাই ২০২৪</span>
-                <SourceLink href={SOURCES.protest}>
-                  Rayhan Ahmed · CC BY-SA 4.0
-                </SourceLink>
-              </figcaption>
+            <figure className="story-photo motion-card">
+              <div className="documentary-frame">
+                <Image
+                  src={aftermath}
+                  alt={PHOTOS[1].alt}
+                  sizes="(max-width: 767px) 100vw, 48vw"
+                  placeholder="blur"
+                />
+              </div>
+              <figcaption>{PHOTOS[1].caption} · Faisal Dewan</figcaption>
             </figure>
             <div className="story-copy">
               <p className="eyebrow">কেন নথি রাখা জরুরি</p>
@@ -325,71 +365,51 @@ export default function HomePage() {
                 সংক্ষিপ্তসার দেওয়া হয়েছে; পুরো প্রেক্ষাপট জানতে মূল উৎস পড়ুন।
               </p>
             </div>
-            <div className="press-grid">
-              <article className="press-card press-card-photo">
-                <div className="press-masthead">
-                  <span>VOICE OF AMERICA</span>
-                  <time dateTime="2016-11-01">১ নভেম্বর ২০১৬</time>
-                </div>
-                <div className="press-card-body">
-                  <div>
-                    <p className="press-category">গুম ও নিখোঁজ</p>
-                    <h3>
-                      স্বজনের খোঁজে
-                      <br />
-                      একেকটি পরিবারের অপেক্ষা
-                    </h3>
-                    <p>
-                      বাংলাদেশে গুমের অভিযোগ নিয়ে VOA-র প্রতিবেদনে স্বজনদের
-                      অনিশ্চয়তা, খোঁজাখুঁজি ও উত্তর না পাওয়ার অভিজ্ঞতা উঠে
-                      এসেছে।
-                    </p>
-                    <SourceLink href={SOURCES.voa} className="press-read">
-                      মূল সংবাদ পড়ুন
-                    </SourceLink>
+            <div className="press-grid record-grid">
+              {RECORDS.map((record) => (
+                <article className="press-card motion-card" key={record.title}>
+                  <div className="press-masthead">
+                    <span>{record.category}</span>
+                    <span>{record.date}</span>
                   </div>
-                  <Image
-                    src={familyPhoto}
-                    alt="ছেলের আলোকচিত্র হাতে এক মা, VOA আর্কাইভ"
-                    sizes="(max-width: 640px) 85vw, 230px"
-                    placeholder="blur"
-                  />
-                </div>
-                <p className="press-footnote">
-                  সংবাদসার · ছবি: VOA / Wikimedia Commons
-                </p>
-              </article>
-              <article className="press-card press-card-report">
-                <div className="press-masthead">
-                  <span>HUMAN RIGHTS WATCH</span>
-                  <time dateTime="2021-08-16">১৬ আগস্ট ২০২১</time>
-                </div>
-                <p className="press-category">মানবাধিকার প্রতিবেদন</p>
-                <h3>
-                  গুমের অভিযোগের
-                  <br />
-                  এক দশকের নথি
-                </h3>
-                <p className="report-original-title" lang="en">
-                  “Where No Sun Can Enter”
-                </p>
-                <p>
-                  ভুক্তভোগী, স্বজন ও সাক্ষীদের সাক্ষাৎকারের ভিত্তিতে বাংলাদেশে
-                  গুমের অভিযোগ এবং পরিবারগুলোর ওপর তার প্রভাব তুলে ধরেছে Human
-                  Rights Watch।
-                </p>
-                <SourceLink href={SOURCES.hrw} className="press-read">
-                  মূল প্রতিবেদন পড়ুন
-                </SourceLink>
-                <p className="press-footnote">
-                  প্রতিবেদনের সারাংশ · অভিযোগ ও সাক্ষ্যের ভিত্তিতে প্রস্তুত
-                </p>
-              </article>
+                  <h3>{record.title}</h3>
+                  <p>{record.text}</p>
+                  <SourceLink href={record.url} className="press-read">
+                    {record.publisher} · মূল প্রতিবেদন
+                  </SourceLink>
+                </article>
+              ))}
             </div>
-            <p className="source-context">
-              এগুলো বাইরের উৎসে প্রকাশিত প্রতিবেদন; প্যান্ডেকোরায় জমা পড়া
-              অভিযোগ বা এখানে রিপোর্ট করার ফলাফল নয়।
-            </p>
+          </div>
+        </section>
+
+        <section className="editorial-section documentary-gallery">
+          <div className="editorial-container">
+            <p className="eyebrow">আলোকচিত্রে ঘটনাপঞ্জি</p>
+            <h2 className="section-heading">ঘটনা ও তার পরের দৃশ্য</h2>
+            <div className="documentary-grid">
+              {PHOTOS.map((photo) => (
+                <figure className="motion-card" key={photo.file}>
+                  <div className="documentary-frame">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      sizes="(max-width: 767px) 100vw, 33vw"
+                      placeholder="blur"
+                    />
+                  </div>
+                  <figcaption>
+                    {photo.caption}
+                    <br />
+                    <SourceLink
+                      href={`https://commons.wikimedia.org/wiki/File:${photo.file}`}
+                    >
+                      {photo.credit} · {photo.license}
+                    </SourceLink>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -424,8 +444,8 @@ export default function HomePage() {
               ))}
             </div>
             <p className="category-note">
-              গুম, খুন, অপহরণ বা তালিকায় না থাকা ঘটনার জন্য ফর্মে “অন্যান্য
-              অপরাধ / নীতি লঙ্ঘন” বেছে নিয়ে বিস্তারিত লিখুন।
+              হত্যাকাণ্ড বা তালিকায় না থাকা ঘটনার জন্য ফর্মে “অন্যান্য অপরাধ /
+              নীতি লঙ্ঘন” বেছে নিয়ে বিস্তারিত লিখুন।
             </p>
           </div>
         </section>
@@ -573,33 +593,28 @@ export default function HomePage() {
                 ছবি ও তথ্যের উৎস <ChevronDown size={16} aria-hidden="true" />
               </summary>
               <div className="source-list">
-                <p>
-                  ছবিগুলো প্রকাশিত আর্কাইভ থেকে নেওয়া। ছবির মানুষদের
-                  প্যান্ডেকোরার ব্যবহারকারী বা সমর্থক হিসেবে দেখানো হচ্ছে না।
-                  সংবাদসারগুলো নতুন করে সাজানো; এগুলো মূল সংবাদপত্রের স্ক্যান
-                  নয়।
-                </p>
-                <p>
-                  <strong>ছেলের ছবি হাতে মা:</strong> VOA, ১ নভেম্বর ২০১৬।
-                  Wikimedia Commons-এ Public Domain হিসেবে চিহ্নিত।{" "}
-                  <SourceLink href={SOURCES.family}>ছবির মূল পাতা</SourceLink> ·{" "}
-                  <SourceLink href="https://creativecommons.org/publicdomain/mark/1.0/">
-                    ব্যবহারের শর্ত
-                  </SourceLink>
-                  ।
-                </p>
-                <p>
-                  <strong>কোটা সংস্কার আন্দোলন:</strong> Rayhan Ahmed
-                  (Rayhan9d), ১১ জুলাই ২০২৪।{" "}
-                  <SourceLink href={SOURCES.protest}>ছবির মূল পাতা</SourceLink>{" "}
-                  ·{" "}
-                  <SourceLink href="https://creativecommons.org/licenses/by-sa/4.0/">
-                    CC BY-SA 4.0
-                  </SourceLink>
-                  । মূল ছবি রাখা হয়েছে; বিভিন্ন পর্দায় দেখানোর জন্য আকার ও
-                  দৃশ্যমান ফ্রেম সামঞ্জস্য করা হয়। ছবির যেকোনো অভিযোজনে একই
-                  লাইসেন্স প্রযোজ্য।
-                </p>
+                {PHOTOS.map((photo) => (
+                  <p key={photo.file}>
+                    <strong>{photo.caption}:</strong> {photo.credit} ·{" "}
+                    <SourceLink
+                      href={`https://commons.wikimedia.org/wiki/File:${photo.file}`}
+                    >
+                      মূল ছবি
+                    </SourceLink>{" "}
+                    ·{" "}
+                    <SourceLink
+                      href={
+                        photo.license === "CC0"
+                          ? "https://creativecommons.org/publicdomain/zero/1.0/"
+                          : "https://creativecommons.org/licenses/by-sa/4.0/"
+                      }
+                    >
+                      {photo.license}
+                    </SourceLink>
+                    । ওয়েবের জন্য ছবির আকার কমানো হয়েছে, প্রদর্শনের সময় ফ্রেম
+                    অনুযায়ী ক্রপ হতে পারে।
+                  </p>
+                ))}
               </div>
             </details>
           </div>
