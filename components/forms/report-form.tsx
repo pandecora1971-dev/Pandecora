@@ -929,8 +929,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
         <Section number="2" title="Accused Information" titleBn="অভিযুক্তের তথ্য"
           evidenceRequired evidenceSatisfied={hasAccusedEvidence}>
           <p className="text-xs text-[#7e7e7e]">
-            এই বিভাগের সব তথ্য ঐচ্ছিক, তবে পর্যালোচনা দলকে সাহায্য করে।
-            <span className="ml-1 text-[11px]">(All fields optional but help the review team.)</span>
+            অভিযুক্তের নাম ও পদবি জানা থাকলে লিখুন। এই অংশে অন্তত একটি প্রাসঙ্গিক প্রমাণ দিতে হবে।
           </p>
 
           <Field label="Accused Name" labelBn="অভিযুক্তের নাম" id="accusedName">
