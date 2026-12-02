@@ -23,7 +23,7 @@ export function LogoutButton({ className }: { className?: string }) {
         "text-sm text-white/55 transition-colors hover:text-white disabled:opacity-40"
       }
     >
-      {pending ? "Signing out…" : "Sign out"}
+      {pending ? "বের হচ্ছেন…" : "লগআউট"}
     </button>
   );
 }

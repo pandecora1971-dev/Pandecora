@@ -20,6 +20,13 @@ const geistMono = localFont({
   preload: false, // mono font only used in code/ID blocks — no critical-path penalty
 });
 
+const bengali = localFont({
+  src: "./fonts/noto-sans-bengali.ttf",
+  weight: "100 900",
+  variable: "--font-bengali",
+  display: "swap",
+});
+
 // CSP uses a fresh nonce for each request, including Next.js inline scripts.
 export const dynamic = "force-dynamic";
 
@@ -33,8 +40,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
   },
   description:
-    "Securely report and manage incidents with end-to-end encryption. " +
-    "All submissions are confidential and accessible only to authorised reviewers.",
+    "ঘটনার বিবরণ ও প্রমাণ নথিভুক্ত করুন। পরিচয় গোপন রেখে রিপোর্ট জমা দিন এবং গোপন কোডে তার অবস্থা জানুন।",
   robots: {
     index: false,
     follow: false,
@@ -67,9 +73,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="bn" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${bengali.variable} antialiased`}
         suppressHydrationWarning
       >
         {children}

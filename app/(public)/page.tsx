@@ -1,478 +1,610 @@
+import "./home.css";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  Lock,
-  EyeOff,
-  FileCheck,
-  ShieldCheck,
-  Clock,
-  Users,
+  ArrowDown,
   ArrowRight,
-  CheckCircle2,
-  AlertTriangle,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  EyeOff,
+  FileText,
   Fingerprint,
-  ServerCrash,
-  GraduationCap,
-  BookOpen,
-  Building2,
-  Landmark,
-  LayoutGrid,
-  X,
-  MessageSquare,
+  LockKeyhole,
+  MapPin,
+  ShieldCheck,
 } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { ScrollAnimations } from "@/components/scroll-animations";
+import familyPhoto from "@/public/images/editorial/family-voa-2016.jpg";
+import protestPhoto from "@/public/images/editorial/student-protest-2024.jpg";
 
 export const metadata: Metadata = {
-  title: "Pandecora — Report Safely",
+  title: "প্যান্ডেকোরা — আপনার অভিজ্ঞতা, আপনার কণ্ঠ",
   description:
-    "Submit incident reports protected by advanced encryption. Your identity and evidence are always secure.",
+    "গুম, সহিংসতা, হুমকি বা হয়রানির ঘটনা ও প্রমাণ নথিভুক্ত করুন। নাম প্রকাশ না করেও রিপোর্ট জমা দিন এবং গোপন কোডে তার অবস্থা জানুন।",
 };
 
-// ─── Static data ───────────────────────────────────────────────────────────────
-
-const STATS = [
-  { value: "Zero",   label: "Plaintext on Disk",     sub: "All data independently secured" },
-  { value: "100%",   label: "Plaintext-Free Storage", sub: "Zero unencrypted data" },
-  { value: "5+",     label: "Institution Types",      sub: "University, school & more" },
-  { value: "24 / 7", label: "Secure Access",          sub: "Always available" },
-] as const;
-
-const FEATURES = [
-  { Icon: Lock,        title: "End-to-End Encrypted",      body: "Reports are encrypted before they ever reach the database. Breaching the storage layer reveals nothing readable." },
-  { Icon: EyeOff,      title: "Identity Protected",        body: "Only verified administrators with the correct keys can decrypt your identity. Everyone else sees only ciphertext." },
-  { Icon: FileCheck,   title: "Encrypted Evidence",        body: "Upload documents, images, and video evidence within the displayed file limit. Every byte is encrypted on arrival — zero plaintext on disk." },
-  { Icon: Fingerprint, title: "Tamper-Proof Audit Trail",  body: "Every admin action — view, download, status change, delete — is permanently logged with timestamp and IP." },
-  { Icon: Clock,       title: "No Account Needed",         body: "No sign-up, no password, no email. Open the form, describe what happened, and submit. Stay fully anonymous if you want." },
-  { Icon: Users,       title: "Track With a Code",         body: "Every report gets a private tracking code. Use it any time to see whether your report is pending, under review or resolved." },
-] as const;
-
-const PIPELINE = [
-  { step: "01", label: "You submit",    detail: "Form data + files sent over TLS" },
-  { step: "02", label: "Encrypted",     detail: "Encrypted on the server, each field independently secured" },
-  { step: "03", label: "Stored safely", detail: "Only ciphertext reaches the database & disk" },
-  { step: "04", label: "Admin only",    detail: "Decryption keys held by verified reviewers" },
-] as const;
-
-const STEPS = [
-  { n: "01", title: "Open the report form",     body: "No account or login needed. Choose to stay fully anonymous, or share contact details so reviewers can follow up — your choice." },
-  { n: "02", title: "Describe the incident",    body: "Choose a category, set urgency, and write a full description. Attach files, screenshots, and links as evidence." },
-  { n: "03", title: "Save your tracking code",  body: "Your report is encrypted before storage. Keep the tracking code you receive to check its status later — only reviewers can read the content." },
-] as const;
+const SOURCES = {
+  family:
+    "https://commons.wikimedia.org/wiki/File:Forced_disappearance-bangladesh-1.jpg",
+  protest:
+    "https://commons.wikimedia.org/wiki/File:1._Quota_reform_movement_2024_in_Bangladesh.jpg",
+  voa: "https://www.voanews.com/a/enforced-disappearances-rise-in-bangladesh/3574161.html",
+  hrw: "https://www.hrw.org/report/2021/08/16/where-no-sun-can-enter/decade-enforced-disappearances-bangladesh",
+};
 
 const CATEGORIES = [
-  { label: "Harassment & Bullying",   color: "bg-rose-50 text-rose-700 border-rose-200" },
-  { label: "Blackmail & Threats",     color: "bg-orange-50 text-orange-700 border-orange-200" },
-  { label: "Corruption & Bribery",    color: "bg-amber-50 text-amber-700 border-amber-200" },
-  { label: "Discrimination",          color: "bg-violet-50 text-violet-700 border-violet-200" },
-  { label: "Academic Malpractice",    color: "bg-blue-50 text-blue-700 border-blue-200" },
-  { label: "Theft & Property Damage", color: "bg-teal-50 text-teal-700 border-teal-200" },
-  { label: "Other Policy Violations", color: "bg-gray-100 text-gray-700 border-gray-300" },
-] as const;
-
-const INSTITUTIONS = [
-  { Icon: GraduationCap, label: "Universities" },
-  { Icon: BookOpen,      label: "Schools" },
-  { Icon: Building2,     label: "Colleges" },
-  { Icon: Landmark,      label: "Madrasas" },
-  { Icon: LayoutGrid,    label: "Other Institutions" },
-] as const;
-
-const URGENCY_LEVELS = [
-  { dot: "bg-green-500",  label: "Low",      desc: "Non-urgent, informational" },
-  { dot: "bg-yellow-500", label: "Medium",   desc: "Needs attention soon" },
-  { dot: "bg-orange-500", label: "High",     desc: "Significant harm involved" },
-  { dot: "bg-[#e60000]",  label: "Critical", desc: "Immediate action required" },
-] as const;
-
-const PROMISES = [
-  { n: "01", title: "Your identity stays yours.",   body: "We never expose who you are. Your name, email, and phone number are locked behind encryption that only authorised reviewers hold the key to." },
-  { n: "02", title: "Your evidence stays safe.",    body: "Every file you upload — photos, documents, videos — is encrypted before it touches our storage. A data breach reveals nothing." },
-  { n: "03", title: "Every action is accountable.", body: "Every time an administrator opens, downloads, or changes the status of your report, it is recorded permanently with time and IP." },
-] as const;
-
-const COMPARE_OLD = [
-  "Fear of retaliation stops most reporters",
-  "Identity exposed to multiple staff members",
-  "Paper trail can be altered or destroyed",
-  "No way to track what happened to your report",
-  "Verbal complaints are easy to dismiss or ignore",
+  {
+    number: "০১",
+    title: "গুম, অপহরণ ও খুন",
+    text: "নিখোঁজ হওয়া, তুলে নিয়ে যাওয়া বা প্রাণহানির ঘটনার তথ্য।",
+  },
+  {
+    number: "০২",
+    title: "হামলা ও নির্যাতন",
+    text: "শারীরিক আঘাত, সহিংসতা ও সম্পত্তি ধ্বংসের ঘটনা।",
+  },
+  {
+    number: "০৩",
+    title: "হুমকি ও ব্ল্যাকমেইল",
+    text: "ভয় দেখানো, চাপ দেওয়া বা ব্যক্তিগত তথ্য দিয়ে হুমকি।",
+  },
+  {
+    number: "০৪",
+    title: "হয়রানি ও বৈষম্য",
+    text: "শিক্ষাপ্রতিষ্ঠান, কর্মক্ষেত্র বা অন্য কোথাও হয়রানির অভিজ্ঞতা।",
+  },
+  {
+    number: "০৫",
+    title: "ঘুষ ও চাঁদাবাজি",
+    text: "জোর করে অর্থ আদায়, ক্ষমতার অপব্যবহার বা দুর্নীতির অভিযোগ।",
+  },
+  {
+    number: "০৬",
+    title: "অন্যান্য অন্যায়",
+    text: "বহিষ্কার, অনিয়ম কিংবা তালিকায় নেই এমন কোনো ঘটনা।",
+  },
 ];
 
-const COMPARE_NEW = [
-  "Your identity is encrypted — only reviewed by authorised staff",
-  "Evidence is locked in place the moment you upload",
-  "Immutable audit log — every action is permanently recorded",
-  "Live status tracking from Pending to Resolved",
-  "Written, encrypted record that cannot be tampered with",
+const STEPS = [
+  {
+    number: "০১",
+    title: "যা ঘটেছে, লিখে রাখুন",
+    text: "কখন, কোথায়, কী ঘটেছে—নিজের ভাষায় লিখুন। নিজে দেখা ঘটনা আর অন্যের কাছে শোনা তথ্য আলাদা করে বলুন।",
+    Icon: FileText,
+  },
+  {
+    number: "০২",
+    title: "প্রাসঙ্গিক প্রমাণ দিন",
+    text: "ছবি, ভিডিও, নথি বা সংবাদের লিংক থাকলে যুক্ত করুন। অনুমান করে কারও নাম বা পরিচয় লিখবেন না।",
+    Icon: MapPin,
+  },
+  {
+    number: "০৩",
+    title: "কোডটি নিজের কাছে রাখুন",
+    text: "জমা দেওয়ার পর একটি গোপন ট্র্যাকিং কোড পাবেন। পরে সেই কোড দিয়েই রিপোর্টের অবস্থা দেখতে পারবেন।",
+    Icon: Fingerprint,
+  },
 ];
 
-// ─── Page ──────────────────────────────────────────────────────────────────────
+const FAQ = [
+  {
+    q: "নাম না জানিয়েও কি রিপোর্ট করতে পারব?",
+    a: "হ্যাঁ। রিপোর্ট করতে অ্যাকাউন্ট খুলতে বা লগইন করতে হয় না। পরিচয় গোপন রাখার বিকল্প বেছে নিতে পারেন। তবে বর্ণনা বা সংযুক্ত নথিতে নিজের পরিচয় আছে কি না, পাঠানোর আগে দেখে নিন।",
+  },
+  {
+    q: "সব প্রমাণ হাতে না থাকলে কী করব?",
+    a: "আপনার জানা তথ্যটুকু স্পষ্ট করে লিখুন। কোনো তথ্য নিশ্চিত না হলে তা উল্লেখ করুন। ছবি বা নথি থাকলে যুক্ত করুন; না থাকলে বানানো প্রমাণ বা অন্য ঘটনার ছবি দেবেন না।",
+  },
+  {
+    q: "জমা দেওয়া রিপোর্ট কি সবাই দেখতে পাবে?",
+    a: "না। জমা দেওয়া বিবরণ ও প্রমাণ সাধারণ দর্শকের জন্য প্রকাশ করা হয় না। দায়িত্বপ্রাপ্ত পর্যালোচকরা কাজের প্রয়োজন অনুযায়ী সেগুলো দেখতে পারেন।",
+  },
+  {
+    q: "রিপোর্ট করলেই কি তদন্ত বা বিচার শুরু হবে?",
+    a: "এই প্ল্যাটফর্মে রিপোর্ট জমা দেওয়া সরকারি অভিযোগ বা মামলা দায়ের করার সমান নয়। এখানে তথ্য নথিভুক্ত ও পর্যালোচনা করা হয়; তদন্ত, নির্দিষ্ট সময়ে উত্তর বা বিচার পাওয়ার নিশ্চয়তা দেওয়া হয় না।",
+  },
+  {
+    q: "ট্র্যাকিং কোড দিয়ে কী দেখা যায়?",
+    a: "রিপোর্ট অপেক্ষমাণ, পর্যালোচনাধীন নাকি নিষ্পত্তি হয়েছে, তা দেখা যায়। রিপোর্টের বিবরণ বা প্রমাণ দেখানো হয় না। কোডটি নিরাপদে রাখুন এবং অন্যের সঙ্গে শেয়ার করবেন না।",
+  },
+];
 
-export default async function HomePage() {
-  // Reporting never needs an account — everyone goes straight to the form
-  const ctaHref     = "/report";
-  const ctaLabel    = "Report an Incident";
+function SourceLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-1.5 underline decoration-current/30 underline-offset-4 hover:decoration-current ${className}`}
+    >
+      {children}
+      <ArrowUpRight size={13} aria-hidden="true" />
+      <span className="sr-only"> (নতুন ট্যাবে খুলবে)</span>
+    </a>
+  );
+}
 
+export default function HomePage() {
   return (
     <>
-      <ScrollAnimations />
+      <a href="#main-content" className="skip-link">
+        মূল বিষয়বস্তুতে যান
+      </a>
       <Header />
-
-      {/* ─── HERO ─────────────────────────────────────────────────────────────── */}
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#25282b]" aria-labelledby="hero-heading">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)", backgroundSize: "32px 32px" }} aria-hidden="true" />
-        <div className="absolute left-0 top-0 h-full w-1 bg-[#e60000]" aria-hidden="true" />
-        <div className="absolute right-0 top-0 h-96 w-96 rounded-bl-full opacity-[0.04] bg-[#e60000]" aria-hidden="true" />
-
-        <div className="relative mx-auto w-full max-w-7xl px-8 py-28 sm:px-12 lg:py-40">
-          <div className="max-w-3xl">
-            <div data-animate="down" className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[#e60000]/30 bg-[#e60000]/10 px-4 py-2">
-              <ShieldCheck size={14} className="text-[#e60000]" />
-              <span className="text-xs font-bold uppercase tracking-widest text-[#e60000]">Encrypted Reporting Platform</span>
+      <main id="main-content" className="editorial-home">
+        <section className="editorial-hero" aria-labelledby="hero-heading">
+          <div className="editorial-container hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow light">
+                <span className="red-dot" /> মানুষের কথা। ঘটনার নথি।
+              </p>
+              <h1 id="hero-heading">
+                ঘটনার পেছনে
+                <br />
+                মানুষ আছে।
+                <br />
+                <span>তাঁর কথা থাকুক।</span>
+              </h1>
+              <p className="hero-description">
+                প্রিয়জন হারানো, গুম, হামলা কিংবা হয়রানি—প্রতিটি অভিজ্ঞতা শোনা
+                জরুরি। যা ঘটেছে, তার বিবরণ ও প্রমাণ এখানে লিখে রাখুন। চাইলে
+                নিজের নাম না জানিয়েও।
+              </p>
+              <div className="hero-actions">
+                <Link href="/report" className="editorial-button primary">
+                  ঘটনা জানান <ArrowUpRight size={20} aria-hidden="true" />
+                </Link>
+                <a href="#how-it-works" className="editorial-button outline">
+                  কীভাবে জানাবেন <ArrowDown size={17} aria-hidden="true" />
+                </a>
+              </div>
+              <p className="hero-reassurance">
+                <LockKeyhole size={14} aria-hidden="true" /> লগইন লাগে না{" "}
+                <span aria-hidden="true">·</span> পরিচয় দেওয়া আপনার ইচ্ছা
+              </p>
             </div>
-
-            <h1 id="hero-heading" data-animate="up" data-delay="100" className="mb-6 font-black uppercase leading-[0.95] tracking-tight text-white" style={{ fontSize: "clamp(48px, 8.5vw, 110px)" }}>
-              Report Safely.<br /><span className="text-[#e60000]">Stay Protected.</span>
-            </h1>
-
-            <p data-animate="up" data-delay="200" className="mb-12 max-w-xl text-lg font-light leading-relaxed text-white/50">
-              Your identity, evidence, and report content are protected with strong authenticated encryption — your data is secured from the moment it leaves your device.
-            </p>
-
-            <div data-animate="up" data-delay="320" className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link href={ctaHref} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#e60000] px-10 py-4 text-base font-semibold text-white transition-all hover:bg-[#cc0000] hover:shadow-lg hover:shadow-[#e60000]/25">
-                {ctaLabel}<ArrowRight size={16} />
-              </Link>
-              <a href="#how-it-works" className="inline-flex items-center justify-center rounded-full border border-white/20 px-10 py-4 text-base font-medium text-white/70 transition-colors hover:border-white/40 hover:text-white">
-                See how it works
+            <div
+              className="hero-collage"
+              aria-label="প্রকাশিত আলোকচিত্র ও প্রতিবেদনের কোলাজ"
+            >
+              <span className="collage-index" aria-hidden="true">
+                ছবি · স্মৃতি · সাক্ষ্য
+              </span>
+              <figure className="archive-photo family-photo">
+                <span className="photo-tape" aria-hidden="true" />
+                <Image
+                  src={familyPhoto}
+                  alt="গুমের শিকার ছেলের ছবি হাতে বসে আছেন এক মা; ভয়েস অব আমেরিকার আর্কাইভ ছবি"
+                  sizes="(max-width: 640px) 85vw, (max-width: 1023px) 520px, 40vw"
+                  priority
+                  placeholder="blur"
+                />
+                <figcaption>
+                  <span>ছেলের ছবি হাতে এক মা</span>
+                  <span>VOA · ২০১৬</span>
+                </figcaption>
+              </figure>
+              <figure className="archive-photo protest-photo">
+                <Image
+                  src={protestPhoto}
+                  alt="বাংলাদেশের পতাকা হাতে ২০২৪ সালের কোটা সংস্কার আন্দোলনে অংশগ্রহণকারীরা"
+                  sizes="(max-width: 640px) 45vw, 260px"
+                  placeholder="blur"
+                />
+                <figcaption>জুলাই ২০২৪ · Rayhan Ahmed</figcaption>
+              </figure>
+              <a href="#published-stories" className="hero-clipping">
+                <span className="clipping-kicker">
+                  প্রকাশিত প্রতিবেদন / ২০২১
+                </span>
+                <span className="clipping-heading">
+                  গুমের অভিযোগ,
+                  <br />
+                  স্বজনদের অপেক্ষা।
+                </span>
+                <span className="clipping-rule" />
+                <span className="clipping-source">
+                  Human Rights Watch
+                  <br />
+                  প্রতিবেদনের সারাংশ{" "}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
+              </a>
+              <a href="#image-sources" className="collage-credit">
+                আর্কাইভ ছবি · উৎস ও ছবির বিবরণ{" "}
+                <ArrowUpRight size={12} aria-hidden="true" />
               </a>
             </div>
+          </div>
+          <div className="hero-bottom editorial-container">
+            <span>একটি ঘটনা। একটি পরিবার। একটি অসমাপ্ত গল্প।</span>
+            <a href="#why-document">
+              কেন নথি রাখবেন <ArrowDown size={14} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
 
-            <div data-animate="fade" data-delay="500" className="mt-14 flex flex-wrap gap-5">
-              {["End-to-End Encrypted", "Zero Plaintext Storage", "Full Audit Trail"].map((badge) => (
-                <div key={badge} className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-[#e60000]" />
-                  <span className="text-sm text-white/40">{badge}</span>
+        <section className="assurance-strip" aria-label="রিপোর্ট করার সুবিধা">
+          <div className="editorial-container assurance-grid">
+            {[
+              {
+                Icon: EyeOff,
+                title: "নাম না বলেও জানাতে পারেন",
+                text: "পরিচয় দেওয়া বাধ্যতামূলক নয়",
+              },
+              {
+                Icon: LockKeyhole,
+                title: "তথ্য এনক্রিপ্ট করে রাখা হয়",
+                text: "অনুমোদিত পর্যালোচকদের জন্য",
+              },
+              {
+                Icon: Fingerprint,
+                title: "নিজেই জানুন রিপোর্টের অবস্থা",
+                text: "আপনার গোপন ট্র্যাকিং কোড দিয়ে",
+              },
+            ].map(({ Icon, title, text }) => (
+              <div key={title}>
+                <Icon size={23} aria-hidden="true" />
+                <div>
+                  <h2>{title}</h2>
+                  <p>{text}</p>
                 </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="why-document" className="editorial-section bg-white">
+          <div className="editorial-container story-grid">
+            <figure className="story-photo">
+              <Image
+                src={protestPhoto}
+                alt="কোটা সংস্কারের দাবিতে সমবেত মানুষ, ১১ জুলাই ২০২৪"
+                sizes="(max-width: 767px) 100vw, 48vw"
+                placeholder="blur"
+              />
+              <figcaption>
+                <span>বাংলাদেশ, ১১ জুলাই ২০২৪</span>
+                <SourceLink href={SOURCES.protest}>
+                  Rayhan Ahmed · CC BY-SA 4.0
+                </SourceLink>
+              </figcaption>
+            </figure>
+            <div className="story-copy">
+              <p className="eyebrow">কেন নথি রাখা জরুরি</p>
+              <h2 className="section-heading">
+                খবর পুরোনো হয়।
+                <br />
+                <span>কষ্টটা থেকে যায়।</span>
+              </h2>
+              <p>
+                একটি ঘটনার পর অনেক কথা হয়। সময়ের সঙ্গে তারিখ ভুলে যায় মানুষ,
+                হারিয়ে যায় ছবি, চাপা পড়ে প্রত্যক্ষদর্শীর কথা। অথচ একটি
+                পরিবারের কাছে ঘটনাটি প্রতিদিনের বাস্তবতা।
+              </p>
+              <p>
+                প্যান্ডেকোরা সেই অভিজ্ঞতা ও প্রমাণ এক জায়গায় জমা রাখার সুযোগ
+                দেয়। আপনি ভুক্তভোগী, স্বজন কিংবা প্রত্যক্ষদর্শী—যা জানেন, তা
+                গুছিয়ে জানাতে পারেন।
+              </p>
+              <Link href="/report" className="text-link">
+                আপনার জানা ঘটনাটি লিখুন{" "}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="published-stories"
+          className="editorial-section paper-section"
+        >
+          <div className="editorial-container">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">প্রকাশিত সংবাদ ও নথি</p>
+                <h2 className="section-heading">
+                  শিরোনামের ওপারে
+                  <br />
+                  মানুষের জীবন।
+                </h2>
+              </div>
+              <p>
+                সংবাদমাধ্যম ও মানবাধিকার প্রতিবেদনে উঠে আসা কিছু অভিজ্ঞতা। এখানে
+                সংক্ষিপ্তসার দেওয়া হয়েছে; পুরো প্রেক্ষাপট জানতে মূল উৎস পড়ুন।
+              </p>
+            </div>
+            <div className="press-grid">
+              <article className="press-card press-card-photo">
+                <div className="press-masthead">
+                  <span>VOICE OF AMERICA</span>
+                  <time dateTime="2016-11-01">১ নভেম্বর ২০১৬</time>
+                </div>
+                <div className="press-card-body">
+                  <div>
+                    <p className="press-category">গুম ও নিখোঁজ</p>
+                    <h3>
+                      স্বজনের খোঁজে
+                      <br />
+                      একেকটি পরিবারের অপেক্ষা
+                    </h3>
+                    <p>
+                      বাংলাদেশে গুমের অভিযোগ নিয়ে VOA-র প্রতিবেদনে স্বজনদের
+                      অনিশ্চয়তা, খোঁজাখুঁজি ও উত্তর না পাওয়ার অভিজ্ঞতা উঠে
+                      এসেছে।
+                    </p>
+                    <SourceLink href={SOURCES.voa} className="press-read">
+                      মূল সংবাদ পড়ুন
+                    </SourceLink>
+                  </div>
+                  <Image
+                    src={familyPhoto}
+                    alt="ছেলের আলোকচিত্র হাতে এক মা, VOA আর্কাইভ"
+                    sizes="(max-width: 640px) 85vw, 230px"
+                    placeholder="blur"
+                  />
+                </div>
+                <p className="press-footnote">
+                  সংবাদসার · ছবি: VOA / Wikimedia Commons
+                </p>
+              </article>
+              <article className="press-card press-card-report">
+                <div className="press-masthead">
+                  <span>HUMAN RIGHTS WATCH</span>
+                  <time dateTime="2021-08-16">১৬ আগস্ট ২০২১</time>
+                </div>
+                <p className="press-category">মানবাধিকার প্রতিবেদন</p>
+                <h3>
+                  গুমের অভিযোগের
+                  <br />
+                  এক দশকের নথি
+                </h3>
+                <p className="report-original-title" lang="en">
+                  “Where No Sun Can Enter”
+                </p>
+                <p>
+                  ভুক্তভোগী, স্বজন ও সাক্ষীদের সাক্ষাৎকারের ভিত্তিতে বাংলাদেশে
+                  গুমের অভিযোগ এবং পরিবারগুলোর ওপর তার প্রভাব তুলে ধরেছে Human
+                  Rights Watch।
+                </p>
+                <SourceLink href={SOURCES.hrw} className="press-read">
+                  মূল প্রতিবেদন পড়ুন
+                </SourceLink>
+                <p className="press-footnote">
+                  প্রতিবেদনের সারাংশ · অভিযোগ ও সাক্ষ্যের ভিত্তিতে প্রস্তুত
+                </p>
+              </article>
+            </div>
+            <p className="source-context">
+              এগুলো বাইরের উৎসে প্রকাশিত প্রতিবেদন; প্যান্ডেকোরায় জমা পড়া
+              অভিযোগ বা এখানে রিপোর্ট করার ফলাফল নয়।
+            </p>
+          </div>
+        </section>
+
+        <section id="categories" className="editorial-section bg-white">
+          <div className="editorial-container">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">যেসব ঘটনা জানাতে পারেন</p>
+                <h2 className="section-heading">
+                  অন্যায়ের ধরন আলাদা।
+                  <br />
+                  কথা বলার জায়গা এক।
+                </h2>
+              </div>
+              <p>
+                কোনো ঘটনার তথ্য জানেন? সংশ্লিষ্ট ব্যক্তির পরিচয়, ঘটনার বিবরণ ও
+                আপনার কাছে থাকা প্রমাণ দিয়ে রিপোর্ট করুন।
+              </p>
+            </div>
+            <div className="category-grid">
+              {CATEGORIES.map(({ number, title, text }) => (
+                <Link href="/report" className="category-card" key={number}>
+                  <span className="category-number">{number}</span>
+                  <ArrowUpRight
+                    className="category-arrow"
+                    size={21}
+                    aria-hidden="true"
+                  />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </Link>
+              ))}
+            </div>
+            <p className="category-note">
+              গুম, খুন, অপহরণ বা তালিকায় না থাকা ঘটনার জন্য ফর্মে “অন্যান্য
+              অপরাধ / নীতি লঙ্ঘন” বেছে নিয়ে বিস্তারিত লিখুন।
+            </p>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="editorial-section how-section">
+          <div className="editorial-container">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">শুরু করুন এখান থেকেই</p>
+                <h2 className="section-heading">
+                  যতটুকু জানেন,
+                  <br />
+                  স্পষ্ট করে লিখুন।
+                </h2>
+              </div>
+              <p>
+                বড় করে লিখতেই হবে, এমন নয়। ঘটনার দরকারি তথ্যগুলো থাকলে
+                পর্যালোচনা করা সহজ হয়।
+              </p>
+            </div>
+            <div className="steps-grid">
+              {STEPS.map(({ number, title, text, Icon }) => (
+                <article key={number}>
+                  <div className="step-top">
+                    <span>{number}</span>
+                    <Icon size={23} aria-hidden="true" />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+            <Link href="/report" className="editorial-button primary">
+              রিপোর্ট লেখা শুরু করুন{" "}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        <section id="privacy" className="editorial-section privacy-section">
+          <div className="editorial-container privacy-grid">
+            <div>
+              <p className="eyebrow light">আপনার তথ্য, আপনার সিদ্ধান্ত</p>
+              <h2 className="section-heading">
+                বলতে পারেন।
+                <br />
+                <span>নাম না বলেও।</span>
+              </h2>
+              <p>
+                নিজের অভিজ্ঞতা জানানো সহজ নয়। কতটুকু ব্যক্তিগত তথ্য দেবেন, সেই
+                সিদ্ধান্ত আপনার। পাঠানোর আগে একবার দেখে নিন।
+              </p>
+              <ShieldCheck
+                className="privacy-mark"
+                size={92}
+                strokeWidth={1}
+                aria-hidden="true"
+              />
+            </div>
+            <div className="privacy-list">
+              {[
+                {
+                  title: "যতটুকু প্রয়োজন, ততটুকুই দিন",
+                  text: "নাম ও যোগাযোগের তথ্য দিতে না চাইলে পরিচয় গোপন রাখার বিকল্পটি বেছে নিন।",
+                },
+                {
+                  title: "ছবি ও নথি ভালো করে দেখুন",
+                  text: "ছবিতে মুখ, ঠিকানা বা ফোন নম্বর থাকলে পরিচয় বোঝা যেতে পারে। অপ্রয়োজনীয় ব্যক্তিগত তথ্য বাদ দিন।",
+                },
+                {
+                  title: "কারা দেখতে পারবেন, জেনে রাখুন",
+                  text: "রিপোর্টের সংবেদনশীল তথ্য ও ফাইল সার্ভারে এনক্রিপ্ট করে রাখা হয়। অনুমোদিত পর্যালোচকরা দায়িত্ব অনুযায়ী সেগুলো পড়তে পারেন।",
+                },
+              ].map(({ title, text }) => (
+                <article key={title}>
+                  <Check size={20} aria-hidden="true" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="absolute bottom-0 left-0 right-0 h-24" style={{ background: "linear-gradient(to bottom, transparent, rgba(37,40,43,0.8))" }} aria-hidden="true" />
-      </section>
-
-      {/* ─── STATS BAR ────────────────────────────────────────────────────────── */}
-      <section className="border-b border-gray-100 bg-white">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="grid grid-cols-2 divide-x divide-y divide-gray-100 lg:grid-cols-4 lg:divide-y-0">
-            {STATS.map(({ value, label, sub }, i) => (
-              <div key={label} data-animate="up" data-delay={String(i * 80)} className="px-8 py-10 text-center">
-                <p className="text-3xl font-black tracking-tight text-[#25282b] sm:text-4xl">{value}</p>
-                <p className="mt-1 text-sm font-semibold text-[#25282b]">{label}</p>
-                <p className="mt-0.5 text-xs text-[#7e7e7e]">{sub}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── WHY IT MATTERS ───────────────────────────────────────────────────── */}
-      <section className="bg-[#e60000]">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="grid lg:grid-cols-2">
-            <div className="flex flex-col justify-center py-20 pr-0 lg:py-28 lg:pr-16">
-              <p data-animate="right" className="mb-6 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/60">Why it matters</p>
-              <blockquote data-animate="right" data-delay="120" className="font-black uppercase leading-[1.0] tracking-tight text-white" style={{ fontSize: "clamp(32px, 5vw, 64px)" }}>
-                Fear of retaliation<br />should never silence<br />a victim.
-              </blockquote>
-              <p data-animate="right" data-delay="240" className="mt-8 max-w-sm text-base font-light leading-relaxed text-white/70">
-                Incidents in educational institutions often go unreported because reporters fear exposure. This platform removes that barrier.
+        <section className="editorial-section faq-section">
+          <div className="editorial-container faq-grid">
+            <div>
+              <p className="eyebrow">জানতে চাইতে পারেন</p>
+              <h2 className="section-heading">
+                কিছু প্রশ্ন,
+                <br />
+                সোজা উত্তর।
+              </h2>
+              <p>
+                আরও কিছু জানতে চাইলে{" "}
+                <Link href="/contact" className="text-link">
+                  আমাদের লিখুন <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
               </p>
             </div>
-
-            <div className="flex flex-col gap-4 border-l border-white/20 py-20 pl-0 lg:pl-16">
-              <div data-animate="left" data-delay="100" className="rounded-2xl bg-white/10 p-6">
-                <p className="mb-2 text-[11px] font-extrabold uppercase tracking-widest text-white/50">Without this platform</p>
-                <ul className="space-y-2">
-                  {["Identity exposed to staff", "Evidence can be lost or altered", "No record of who saw what", "Reporters often face backlash"].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-white/80">
-                      <X size={14} className="mt-0.5 shrink-0 text-white/40" />{item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div data-animate="left" data-delay="220" className="rounded-2xl bg-white p-6">
-                <p className="mb-2 text-[11px] font-extrabold uppercase tracking-widest text-[#e60000]/60">With this platform</p>
-                <ul className="space-y-2">
-                  {["Identity locked behind encryption", "Evidence secured the moment it uploads", "Every admin action permanently logged", "Report safely from any device"].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#25282b]">
-                      <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[#e60000]" />{item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="faq-list">
+              {FAQ.map(({ q, a }) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── FEATURES ─────────────────────────────────────────────────────────── */}
-      <section id="features" className="bg-gray-50 py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="mb-16 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">Platform Features</p>
-              <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-[#25282b] sm:text-5xl">Built for trust,<br />designed for safety.</h2>
-            </div>
-            <p data-animate="left" className="max-w-sm text-base font-light leading-relaxed text-[#7e7e7e] lg:text-right">
-              Every feature is engineered to protect whistleblowers and ensure sensitive evidence reaches only the right hands.
+        <section className="final-invitation">
+          <div className="editorial-container">
+            <p className="eyebrow light">আপনার কথা গুরুত্বপূর্ণ</p>
+            <h2>
+              যা ঘটেছে,
+              <br />
+              তা হারিয়ে যেতে দেবেন না।
+            </h2>
+            <p>
+              একটি বিবরণ, একটি ছবি, একটি তারিখ—ঘটনাটি নথিতে থাকার শুরু এখান
+              থেকেই।
             </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ Icon, title, body }, i) => (
-              <article key={title} data-animate="zoom" data-delay={String(i * 80)} className="group relative rounded-2xl border border-gray-200 bg-white p-8 transition-shadow hover:shadow-lg hover:shadow-gray-100">
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#e60000]/10 transition-colors group-hover:bg-[#e60000]">
-                  <Icon size={22} className="text-[#e60000] transition-colors group-hover:text-white" />
-                </div>
-                <h3 className="mb-3 text-lg font-bold text-[#25282b]">{title}</h3>
-                <p className="text-sm leading-relaxed text-[#7e7e7e]">{body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── ENCRYPTION PIPELINE ──────────────────────────────────────────────── */}
-      <section className="bg-[#25282b] py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="mb-16 text-center">
-            <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">Security Architecture</p>
-            <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-white sm:text-5xl">How your data stays safe</h2>
-            <p data-animate="up" data-delay="200" className="mx-auto mt-5 max-w-xl text-base font-light text-white/45">
-              Every piece of data follows the same encryption pipeline — no exceptions, no shortcuts, no plaintext storage.
-            </p>
-          </div>
-
-          <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="absolute left-[12.5%] right-[12.5%] top-[28px] hidden h-px lg:block" style={{ background: "linear-gradient(to right, transparent, rgba(230,0,0,0.4) 20%, rgba(230,0,0,0.4) 80%, transparent)" }} aria-hidden="true" />
-            {PIPELINE.map(({ step, label, detail }, i) => (
-              <div key={step} data-animate="up" data-delay={String(i * 100)} className="relative flex flex-col items-center text-center">
-                <div className="relative mb-5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#e60000] bg-[#e60000]/10">
-                  <span className="text-sm font-black text-[#e60000]">{step}</span>
-                </div>
-                <h3 className="mb-2 text-base font-bold text-white">{label}</h3>
-                <p className="text-xs leading-relaxed text-white/40">{detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 grid gap-4 sm:grid-cols-3">
-            {[
-              { icon: Lock,          label: "Strong Encryption", desc: "Authenticated encryption — each field is independently secured with its own key material" },
-              { icon: ServerCrash,   label: "Breach Resistant",  desc: "Database theft yields only ciphertext. Keys are never stored alongside data." },
-              { icon: AlertTriangle, label: "Tamper Detection",  desc: "Authentication tags prevent silent data corruption or tampering attacks" },
-            ].map(({ icon: Icon, label, desc }, i) => (
-              <div key={label} data-animate="up" data-delay={String(i * 100)} className="rounded-xl border border-white/10 bg-white/5 p-6">
-                <Icon size={18} className="mb-3 text-[#e60000]" />
-                <p className="mb-1.5 text-sm font-bold text-white">{label}</p>
-                <p className="text-xs leading-relaxed text-white/40">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── HOW IT WORKS ─────────────────────────────────────────────────────── */}
-      <section id="how-it-works" className="bg-white py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="mb-16">
-            <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">Simple Process</p>
-            <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-[#25282b] sm:text-5xl">Three steps to<br />secure reporting.</h2>
-          </div>
-
-          <div className="space-y-6">
-            {STEPS.map(({ n, title, body }, i) => (
-              <div
-                key={n}
-                data-animate={i % 2 === 0 ? "right" : "left"}
-                data-delay={String(i * 80)}
-                className={`flex flex-col gap-6 rounded-2xl border p-8 sm:flex-row sm:items-start sm:gap-10 ${i % 2 === 0 ? "border-gray-200 bg-gray-50" : "border-[#e60000]/20 bg-[#e60000]/5"}`}
-              >
-                <div className="shrink-0 font-black leading-none text-[#e60000]/20" style={{ fontSize: "clamp(60px, 8vw, 90px)", lineHeight: 1 }}>{n}</div>
-                <div className="pt-2">
-                  <h3 className="mb-3 text-xl font-black text-[#25282b]">{title}</h3>
-                  <p className="text-base leading-relaxed text-[#7e7e7e]">{body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── OUR PROMISE ──────────────────────────────────────────────────────── */}
-      <section className="bg-gray-50 py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="mb-16 text-center">
-            <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">Our Promise</p>
-            <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-[#25282b] sm:text-5xl">Three commitments<br />we never break.</h2>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {PROMISES.map(({ n, title, body }, i) => (
-              <div key={n} data-animate="zoom" data-delay={String(i * 100)} className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-8">
-                <div className="absolute -right-4 -top-6 font-black leading-none text-gray-100 select-none" style={{ fontSize: "120px" }} aria-hidden="true">{n}</div>
-                <div className="relative">
-                  <div className="mb-5 h-1 w-12 rounded-full bg-[#e60000]" />
-                  <h3 className="mb-4 text-xl font-black text-[#25282b]">{title}</h3>
-                  <p className="text-sm leading-relaxed text-[#7e7e7e]">{body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── COMPARISON ───────────────────────────────────────────────────────── */}
-      <section className="bg-[#25282b] py-24 lg:py-32">
-        <div className="mx-auto max-w-5xl px-8 sm:px-12">
-          <div className="mb-16 text-center">
-            <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">The Difference</p>
-            <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-white sm:text-5xl">Old way vs. the right way.</h2>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div data-animate="right" className="rounded-2xl border border-white/10 bg-white/5 p-8">
-              <p className="mb-6 text-xs font-extrabold uppercase tracking-widest text-white/30">Traditional Reporting</p>
-              <ul className="space-y-4">
-                {COMPARE_OLD.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10">
-                      <X size={11} className="text-white/40" />
-                    </div>
-                    <span className="text-sm text-white/40 line-through decoration-white/20">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div data-animate="left" data-delay="120" className="rounded-2xl border border-[#e60000]/30 bg-[#e60000]/10 p-8">
-              <p className="mb-6 text-xs font-extrabold uppercase tracking-widest text-[#e60000]/80">Pandecora</p>
-              <ul className="space-y-4">
-                {COMPARE_NEW.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e60000]/30">
-                      <CheckCircle2 size={11} className="text-[#e60000]" />
-                    </div>
-                    <span className="text-sm font-medium text-white">{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="hero-actions">
+              <Link href="/report" className="editorial-button white">
+                ঘটনা জানান <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
+              <Link href="/track" className="editorial-button outline">
+                আগের রিপোর্টের অবস্থা দেখুন{" "}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── INCIDENT CATEGORIES ──────────────────────────────────────────────── */}
-      <section className="bg-white py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="mb-14 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">Incident Categories</p>
-              <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-[#25282b] sm:text-5xl">What can be<br />reported?</h2>
-            </div>
-            <p data-animate="left" className="max-w-xs text-sm font-light text-[#7e7e7e]">
-              Reports are classified by category and urgency level to ensure appropriate and timely review.
-            </p>
-          </div>
-
-          <div data-animate="up" data-delay="100" className="flex flex-wrap gap-3">
-            {CATEGORIES.map(({ label, color }) => (
-              <span key={label} className={`rounded-full border px-5 py-2.5 text-sm font-semibold ${color}`}>{label}</span>
-            ))}
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {URGENCY_LEVELS.map(({ dot, label, desc }, i) => (
-              <div key={label} data-animate="up" data-delay={String(100 + i * 80)} className="rounded-xl border border-gray-200 bg-gray-50 px-5 py-4">
-                <div className="mb-3 flex items-center gap-2.5">
-                  <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-                  <span className="text-sm font-bold text-[#25282b]">{label} Priority</span>
-                </div>
-                <p className="text-xs text-[#7e7e7e]">{desc}</p>
+        <div id="image-sources" className="image-sources">
+          <div className="editorial-container">
+            <details>
+              <summary>
+                ছবি ও তথ্যের উৎস <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <div className="source-list">
+                <p>
+                  ছবিগুলো প্রকাশিত আর্কাইভ থেকে নেওয়া। ছবির মানুষদের
+                  প্যান্ডেকোরার ব্যবহারকারী বা সমর্থক হিসেবে দেখানো হচ্ছে না।
+                  সংবাদসারগুলো নতুন করে সাজানো; এগুলো মূল সংবাদপত্রের স্ক্যান
+                  নয়।
+                </p>
+                <p>
+                  <strong>ছেলের ছবি হাতে মা:</strong> VOA, ১ নভেম্বর ২০১৬।
+                  Wikimedia Commons-এ Public Domain হিসেবে চিহ্নিত।{" "}
+                  <SourceLink href={SOURCES.family}>ছবির মূল পাতা</SourceLink> ·{" "}
+                  <SourceLink href="https://creativecommons.org/publicdomain/mark/1.0/">
+                    ব্যবহারের শর্ত
+                  </SourceLink>
+                  ।
+                </p>
+                <p>
+                  <strong>কোটা সংস্কার আন্দোলন:</strong> Rayhan Ahmed
+                  (Rayhan9d), ১১ জুলাই ২০২৪।{" "}
+                  <SourceLink href={SOURCES.protest}>ছবির মূল পাতা</SourceLink>{" "}
+                  ·{" "}
+                  <SourceLink href="https://creativecommons.org/licenses/by-sa/4.0/">
+                    CC BY-SA 4.0
+                  </SourceLink>
+                  । মূল ছবি রাখা হয়েছে; বিভিন্ন পর্দায় দেখানোর জন্য আকার ও
+                  দৃশ্যমান ফ্রেম সামঞ্জস্য করা হয়। ছবির যেকোনো অভিযোজনে একই
+                  লাইসেন্স প্রযোজ্য।
+                </p>
               </div>
-            ))}
+            </details>
           </div>
         </div>
-      </section>
-
-      {/* ─── INSTITUTION TYPES ────────────────────────────────────────────────── */}
-      <section className="bg-gray-50 py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-8 sm:px-12">
-          <div className="mb-12 text-center">
-            <p data-animate="up" className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#e60000]">Who Can Report</p>
-            <h2 data-animate="up" data-delay="100" className="text-4xl font-black tracking-tight text-[#25282b]">Open to all educational institutions</h2>
-            <p data-animate="up" data-delay="200" className="mx-auto mt-4 max-w-xl text-base font-light text-[#7e7e7e]">
-              Students, teachers and anyone connected to an institution in Bangladesh can submit a report — no registration required.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {INSTITUTIONS.map(({ Icon, label }, i) => (
-              <div key={label} data-animate="zoom" data-delay={String(i * 80)} className="flex flex-col items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-8 text-center transition-colors hover:border-[#e60000]/40 hover:bg-[#e60000]/5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e60000]/10">
-                  <Icon size={22} className="text-[#e60000]" />
-                </div>
-                <span className="text-sm font-semibold text-[#25282b]">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── ANONYMOUS QUOTE ──────────────────────────────────────────────────── */}
-      <section className="bg-[#25282b] py-20 lg:py-28">
-        <div className="mx-auto max-w-3xl px-8 text-center sm:px-12">
-          <div data-animate="zoom" className="mb-8 flex justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15">
-              <MessageSquare size={20} className="text-[#e60000]" />
-            </div>
-          </div>
-          <blockquote data-animate="up" data-delay="120" className="font-black italic leading-tight tracking-tight text-white" style={{ fontSize: "clamp(24px, 4vw, 44px)" }}>
-            &ldquo;I was afraid no one would believe me. This platform let me document everything safely — and it worked.&rdquo;
-          </blockquote>
-          <p data-animate="fade" data-delay="300" className="mt-6 text-sm text-white/30">— Anonymous student, University of Dhaka</p>
-        </div>
-      </section>
-
-      {/* ─── FINAL CTA ────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[#e60000] py-24 lg:py-32">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)", backgroundSize: "28px 28px" }} aria-hidden="true" />
-        <div className="absolute right-0 top-0 h-80 w-80 rounded-bl-full bg-white/10" aria-hidden="true" />
-        <div className="absolute bottom-0 left-0 h-56 w-56 rounded-tr-full bg-black/10" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-4xl px-8 text-center sm:px-12">
-          <p data-animate="up" className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/60">Get Started Today</p>
-          <h2 data-animate="up" data-delay="100" className="mb-6 font-black uppercase leading-[0.95] tracking-tight text-white" style={{ fontSize: "clamp(40px, 7vw, 80px)" }}>
-            Your voice deserves<br />to be heard safely.
-          </h2>
-          <p data-animate="up" data-delay="200" className="mx-auto mb-12 max-w-lg text-lg font-light text-white/70">
-            Join the platform where every report is protected, every identity is shielded, and every action is accountable.
-          </p>
-          <div data-animate="up" data-delay="300" className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link href={ctaHref} className="inline-flex items-center gap-2 rounded-full bg-white px-10 py-4 text-base font-bold text-[#e60000] transition-all hover:shadow-2xl hover:shadow-black/20">
-              {ctaLabel}<ArrowRight size={16} />
-            </Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-10 py-4 text-base font-medium text-white/80 transition-colors hover:border-white hover:text-white">
-              Contact us
-            </Link>
-          </div>
-        </div>
-      </section>
-
+      </main>
       <Footer />
     </>
   );

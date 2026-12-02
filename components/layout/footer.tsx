@@ -1,32 +1,51 @@
 import Link from "next/link";
+import { Shield } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#25282b]">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8">
-
-        {/* Main row */}
-        <div className="flex flex-col items-center justify-between gap-4 py-10 sm:flex-row">
-          <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} Pandecora. All rights reserved.
-          </p>
-          <nav className="flex items-center gap-6">
+    <footer className="bg-[#25282b] text-white">
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:px-10">
+        <div className="flex flex-col justify-between gap-8 sm:flex-row">
+          <div>
             <Link
-              href="/contact"
-              className="text-xs text-white/40 transition-colors hover:text-white/70"
+              href="/"
+              className="inline-flex items-center gap-2.5 text-lg font-bold"
             >
-              Contact
+              <Shield size={20} className="text-[#ff4b4b]" aria-hidden="true" />{" "}
+              প্যান্ডেকোরা
+            </Link>
+            <p className="mt-3 text-sm leading-relaxed text-white/60">
+              মানুষের কথা। ঘটনার নথি।
+            </p>
+          </div>
+          <nav
+            aria-label="ফুটার মেনু"
+            className="flex flex-wrap items-start gap-x-7 gap-y-4 text-xs text-white/75"
+          >
+            <Link href="/report" className="hover:text-white">
+              ঘটনা জানান
+            </Link>
+            <Link href="/track" className="hover:text-white">
+              রিপোর্টের অবস্থা
+            </Link>
+            <Link href="/contact" className="hover:text-white">
+              যোগাযোগ
+            </Link>
+            <Link href="/#image-sources" className="hover:text-white">
+              ছবি ও তথ্যের উৎস
             </Link>
           </nav>
         </div>
-
-        {/* Hairline + tag */}
-        <div className="border-t border-white/10 py-4 text-center">
-          <p className="text-[11px] tracking-widest text-white/25 uppercase">
-            End-to-End Encrypted
+        <div className="mt-9 flex flex-col justify-between gap-4 border-t border-white/15 pt-6 text-[11px] leading-relaxed text-white/55">
+          <p>এই প্ল্যাটফর্ম জরুরি সেবা বা সরকারি অভিযোগ গ্রহণের বিকল্প নয়।</p>
+          <p>
+            ©{" "}
+            {new Date()
+              .getFullYear()
+              .toLocaleString("bn-BD", { useGrouping: false })}{" "}
+            Pandecora। ব্যবহৃত আলোকচিত্রের স্বত্ব সংশ্লিষ্ট উৎসের।
           </p>
         </div>
-
       </div>
     </footer>
   );
