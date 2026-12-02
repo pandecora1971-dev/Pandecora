@@ -583,7 +583,7 @@ function AdditionalPartyCard({
             onUploadingChange={(v) => onUpdate({ fileUploading: v })}
             accept={REGULAR_ACCEPT} maxFiles={5} maxSizeBytes={MAX_UPLOAD_BYTES}
             label="ফাইল টেনে আনুন বা ক্লিক করুন (Drop files or click to browse)"
-            sublabel="ছবি, PDF, TXT · সর্বোচ্চ ৫টি · প্রতিটি ২০ মেগাবাইট"
+            sublabel={`ছবি, PDF, TXT · সর্বোচ্চ ৫টি · প্রতিটি ${MAX_UPLOAD_LABEL} পর্যন্ত`}
           />
         </div>
 
@@ -900,7 +900,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
                   onFileRemove={removeEvidenceFile} onUploadingChange={setEvidenceUploading}
                   accept={REGULAR_ACCEPT} maxFiles={5} maxSizeBytes={MAX_UPLOAD_BYTES}
                   label="ফাইল টেনে আনুন বা ক্লিক করুন (Drop files or click to browse)"
-                  sublabel="ছবি, PDF, TXT · সর্বোচ্চ ৫টি · প্রতিটি ২০ মেগাবাইট"
+                  sublabel={`ছবি, PDF, TXT · সর্বোচ্চ ৫টি · প্রতিটি ${MAX_UPLOAD_LABEL} পর্যন্ত`}
                 />
               </div>
 
@@ -960,7 +960,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
               onFileRemove={removeAccusedFile} onUploadingChange={setAccusedUploading}
               accept={REGULAR_ACCEPT} maxFiles={5} maxSizeBytes={MAX_UPLOAD_BYTES}
               label="ফাইল টেনে আনুন বা ক্লিক করুন (Drop files or click to browse)"
-              sublabel="ছবি, PDF, TXT · সর্বোচ্চ ৫টি · প্রতিটি ২০ মেগাবাইট"
+              sublabel={`ছবি, PDF, TXT · সর্বোচ্চ ৫টি · প্রতিটি ${MAX_UPLOAD_LABEL} পর্যন্ত`}
             />
           </div>
 
