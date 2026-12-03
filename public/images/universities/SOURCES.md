@@ -1,0 +1,75 @@
+# University marks
+
+Used to identify institutions in the report picker. Original marks belong to their respective owners. Images are resized and packed into a WebP sprite.
+
+- Ahsanullah University of Science and Technology: [source](https://www.aust.edu/), [image](https://www.aust.edu/images/aust_logo.svg).
+- American International University-Bangladesh: [source](https://www.aiub.edu/aiub), [image](https://www.aiub.edu/Files/Templates/AIUBv3/assets/images/logo.svg).
+- Aviation And Aerospace University, Bangladesh: [source](https://www.aaub.edu.bd/), [image](https://www.aaub.edu.bd/public/storage/upload/conf/250216072635-2441AAUB_LOGO_V1.png).
+- Bangladesh Agricultural University: [source](https://bau.edu.bd/), [image](https://bau.edu.bd/images/LogoOriginal.png).
+- Bangladesh Maritime University: [source](https://bmu.edu.bd/), [image](https://bmu.edu.bd/_next/image?url=%2Flogo.png&w=256&q=75).
+- Bangladesh Open University: [source](https://bou.ac.bd/), [image](https://bou.ac.bd/fontend/images/bou_logo.jpg).
+- Bangladesh University of Business & Technology (BUBT): [source](https://www.bubt.edu.bd/), [image](https://www.bubt.edu.bd/storage/uploads/settings/vmqcNBkXRocUDX69tF9BGRzUbI7sFotaCympOxC3.png).
+- Bangladesh University of Engineering & Technology: [source](https://en.wikipedia.org/wiki/Bangladesh_University_of_Engineering_%26_Technology), [image](https://thumb.wikimedia.org/wikipedia/en/thumb/1/14/Bangladesh_University_of_Engineering_and_Technology_Wordmark_Logo.svg/330px-Bangladesh_University_of_Engineering_and_Technology_Wordmark_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Bangladesh University of Professionals: [source](https://www.bup.edu.bd/), [image](https://www.bup.edu.bd/public/upload/logo/202306071686132726.svg).
+- Begum Rokeya University, Rangpur: [source](https://www.brur.ac.bd/), [image](https://www.brur.ac.bd/assets/frontend/img/logo.png).
+- BGMEA University of Fashion & Technology(BUFT): [source](https://buft.edu.bd/), [image](https://buft.edu.bd/images/logo-326x329.png).
+- BRAC University: [source](https://www.bracu.ac.bd/media-center), [image](https://www.bracu.ac.bd/sites/default/files/resources/media/bracu_logo_12-0-2022.png).
+- Britannia University: [source](https://www.britannia.edu.bd/), [image](https://www.britannia.edu.bd/assets/uploads/media-uploader/large-logo16149684021717236560.png).
+- Chandpur Science and Technology University: [source](https://www.cstu.ac.bd/), [image](https://www.cstu.ac.bd/logo/CSTU-LOGO.svg).
+- Chittagong Independent University: [source](https://ciu.ac.bd/brand-kit/), [image](https://ciu.ac.bd/wp-content/uploads/2026/02/Brand-Kit-Main-Logo-PNG-transparent.png).
+- Chittagong Medical University: [source](https://www.cmu.edu.bd/), [image](https://www.cmu.edu.bd/frontend/assets/images/cmu_image/cmu-logo.png).
+- Chittagong University of Engineering & Technology (CUET): [source](https://cuet.ac.bd/), [image](https://cuet.ac.bd/assets/images/logo.png).
+- Chittagong Veterinary and Animal Sciences University: [source](https://cvasu.ac.bd/), [image](https://cvasu.ac.bd/static/maintheme/img/cvasu-logo-resized.jpg).
+- Comilla University: [source](https://cou.ac.bd/), [image](https://cou.ac.bd/public/frontend/images/logo.png).
+- Daffodil International University: [source](https://daffodilvarsity.edu.bd/), [image](https://daffodilvarsity.edu.bd/images/logo.svg).
+- Dhaka Central University: [source](https://commons.wikimedia.org/wiki/File:Dhaka_Central_University_logo_outline.svg), [image](https://upload.wikimedia.org/wikipedia/commons/e/e7/Dhaka_Central_University_logo_outline.svg). Original: Dhaka Central University. Outline: Syedsadi387681 (CC BY 4.0).
+- Dhaka University of Engineering & Technology (DUET): [source](https://en.wikipedia.org/wiki/Dhaka_University_of_Engineering_%26_Technology%2C_Gazipur), [image](https://upload.wikimedia.org/wikipedia/en/8/82/CrestofDUET.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled).
+- East West University: [source](https://www.ewubd.edu/), [image](https://www.ewubd.edu/themes/east-west-university/assets/default/images/logo.png).
+- Eastern University: [source](https://commons.wikimedia.org/wiki/File:EU_SEAL.svg), [image](https://upload.wikimedia.org/wikipedia/commons/c/c3/EU_SEAL.svg).
+- Gazipur Agricultural University: [source](https://gau.edu.bd/), [image](https://gau.edu.bd/wp-content/uploads/2015/08/cropped-GAU-logo-Favicon-e1745646476709-192x192.jpg).
+- Green University of Bangladesh: [source](https://www.green.edu.bd/), [image](https://green.edu.bd/public/images/primary-logo/GUB-Updated-Logo.svg).
+- Hajee Mohammad Danesh Science & Technology University: [source](https://www.hstu.ac.bd/page/download), [image](https://hstu.ac.bd/img/hstu_logo_.png).
+- Hobiganj Agricultural University: [source](https://www.hau.ac.bd/), [image](https://hau.ac.bd/frontend/wp-content/uploads/Logo_Bn_copy.png).
+- International Islamic University Chittagong: [source](https://www.iiuc.ac.bd/), [image](https://www.iiuc.ac.bd/assets/logo-Bkv-wivQ.webp).
+- International University of Business Agriculture & Technology: [source](https://iubat.edu/), [image](https://iubat.edu/wp-content/uploads/2019/01/Iubat-logo-300x263.png).
+- Islamic Arabic University: [source](https://en.wikipedia.org/wiki/Islamic_Arabic_University), [image](https://upload.wikimedia.org/wikipedia/en/e/ec/Islamic_Arabic_University.png).
+- Jagannath University: [source](https://www.jnu.ac.bd/), [image](https://jnu.ac.bd/assets/new/images/logo.png).
+- Jahangirnagar University: [source](https://www.juniv.edu/), [image](https://www.juniv.edu/images/logo-ju-small.png).
+- Jatiya Kabi Kazi Nazrul Islam University: [source](https://www.jkkniu.edu.bd/), [image](https://www.jkkniu.edu.bd/assets/img/main-logo.png).
+- Jessore University of Science & Technology: [source](https://www.just.edu.bd/), [image](https://www.just.edu.bd/logo/download-mob.jpeg).
+- Khulna Agricultural University: [source](https://kau.ac.bd/about/kau-monogram), [image](https://administration.kau.ac.bd/storage/editor/dweRPWcCOvjgIahj1Paj.webp).
+- Khulna Medical University, Khulna: [source](https://en.wikipedia.org/wiki/Khulna_Medical_University%2C_Khulna), [image](https://thumb.wikimedia.org/wikipedia/en/thumb/d/d0/Khulna_Medical_University_logo.png/250px-Khulna_Medical_University_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Khulna University: [source](https://ku.ac.bd/), [image](https://ku.ac.bd/frontend/images/logo.png).
+- Khulna University of Engineering & Technology (KUET): [source](https://en.wikipedia.org/wiki/Khulna_University_of_Engineering_%26_Technology), [image](https://thumb.wikimedia.org/wikipedia/en/7/74/Logo_KUET.svg).
+- Kurigram Agricultural University: [source](https://kuriau.edu.bd/), [image](https://kuriau.edu.bd/wp-content/uploads/2026/05/KuriAU-PNG-1-1-325x61.png).
+- Mawlana Bhashani Science & Technology University: [source](https://en.wikipedia.org/wiki/Mawlana_Bhashani_Science_and_Technology_University), [image](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Logo_Of_MBSTU.png/250px-Logo_Of_MBSTU.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Meherpur University: [source](https://commons.wikimedia.org/wiki/File:Meherpur_University.jpg), [image](https://upload.wikimedia.org/wikipedia/commons/a/a6/Meherpur_University.jpg).
+- Naogaon University: [source](https://en.wikipedia.org/wiki/Naogaon_University), [image](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Naogaon_University_logo.png/250px-Naogaon_University_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Netrokona University: [source](https://en.wikipedia.org/wiki/Netrokona_University), [image](https://thumb.wikimedia.org/wikipedia/en/thumb/e/e0/Netrokona_University_logo.png/250px-Netrokona_University_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Noakhali Science & Technology University: [source](https://www.nstu.edu.bd/), [image](https://nstu.edu.bd/public/frontend/images/logo.png).
+- North South University: [source](https://www.northsouth.edu/), [image](https://www.northsouth.edu/resources/images/nsu-logo.png).
+- Notre Dame University Bangladesh: [source](https://ndub.edu.bd/), [image](https://ndub.edu.bd/wp-content/uploads/2020/08/NDUB-Logo-150x150-1-e1596952218932.png).
+- Pabna University of Science and Technology: [source](https://pust.ac.bd/), [image](https://pust.ac.bd/includes/images/pust_logo.png?key=28).
+- Patuakhali Science And Technology University: [source](https://en.wikipedia.org/wiki/Patuakhali_Science_And_Technology_University), [image](https://thumb.wikimedia.org/wikipedia/en/thumb/5/52/Patuakhali_Science_and_Technology_University_logo.png/250px-Patuakhali_Science_and_Technology_University_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Pirojpur Science & Technology University: [source](https://www.prstu.ac.bd/), [image](https://prstu.ac.bd/images/bsmrstup-logo.jpg).
+- Premier University: [source](https://www.puc.ac.bd/), [image](https://www.puc.ac.bd/Content/new-template-assets/images/puc_logo.png).
+- Rabindra University, Bangladesh: [source](https://www.rub.ac.bd/), [image](https://www.rub.ac.bd/assets/img/rub_logo_up.png).
+- Rajshahi Medical University: [source](https://rmu.edu.bd/), [image](http://www.rmu.edu.bd/wp-content/uploads/2019/08/logo-rmu.png).
+- Rajshahi University of Engineering & Technology (RUET): [source](https://www.ruet.ac.bd/), [image](https://www.ruet.ac.bd/public/assets/images/ruet_website_logo2.png).
+- Rangamati Science and Technology University: [source](https://en.wikipedia.org/wiki/Rangamati_Science_and_Technology_University), [image](https://upload.wikimedia.org/wikipedia/en/e/ea/RMSTU_Logo.png).
+- Shahjalal University of Science & Technology: [source](https://en.wikipedia.org/wiki/Shahjalal_University_of_Science_%26_Technology), [image](https://upload.wikimedia.org/wikipedia/en/d/d9/Shahjalal_University_of_Science_and_Technology_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled).
+- Sher-e-Bangla Agricultural University: [source](https://www.sau.edu.bd/), [image](https://www.sau.edu.bd/assets/fe/images/logo/logo.png).
+- Southeast University: [source](https://en.wikipedia.org/wiki/Southeast_University), [image](https://thumb.wikimedia.org/wikipedia/en/thumb/a/ab/Southeast_University_logo.png/250px-Southeast_University_logo.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Sunamganj Science and Technology University: [source](https://www.sstu.ac.bd/), [image](https://www.sstu.ac.bd/_next/image?url=%2Flogo.png&w=256&q=75).
+- Sylhet Agricultural University: [source](https://www.sau.ac.bd/), [image](https://www.sau.ac.bd/image/sau-logo.png).
+- United International University: [source](https://www.uiu.ac.bd/), [image](https://uiu.ac.bd/wp-content/uploads/2023/10/header-logo.png).
+- University of Asia Pacific: [source](https://www.uap-bd.edu/), [image](https://www.uap-bd.edu/img/logo.png).
+- University of Barishal: [source](https://www.bu.ac.bd/), [image](https://www.bu.ac.bd/assets/img/main-logo.png).
+- University of Chittagong: [source](https://cu.ac.bd/), [image](https://cu.ac.bd/wp-content/uploads/2024/03/university-of-chittagong-seeklogo.com-removebg-preview-removebg-preview-1-60x81.png).
+- University of Dhaka: [source](https://www.du.ac.bd/), [image](https://www.du.ac.bd/assets/img/dulogo-black.png).
+- University of Frontier Technology, Bangladesh: [source](https://www.uftb.ac.bd/), [image](https://uftb.ac.bd/uploads/settings/1760852593-front-logo.png).
+- University of Liberal Arts Bangladesh: [source](https://www.ulab.edu.bd/), [image](https://www.ulab.edu.bd/sites/all/themes/sloth/img/ulab-logo-new-1.svg).
+- University of Rajshahi: [source](https://www.ru.ac.bd/), [image](https://www.ru.ac.bd/wp-content/themes/rurajit/images/ru-logo.png).
+- University of Science & Technology Chittagong: [source](https://en.wikipedia.org/wiki/University_of_Science_and_Technology_Chittagong), [image](https://thumb.wikimedia.org/wikipedia/en/thumb/7/72/University_of_Science_and_Technology%2C_Chittagong_%28crest%29.png/120px-University_of_Science_and_Technology%2C_Chittagong_%28crest%29.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail).
+- Varendra University: [source](https://www.vu.edu.bd/), [image](https://www.vu.edu.bd/assets/img/logo.png).
+- World University of Bangladesh: [source](https://en.wikipedia.org/wiki/World_University_of_Bangladesh), [image](https://thumb.wikimedia.org/wikipedia/en/c/ca/World_University_of_Bangladesh_logo.jpg).

@@ -1,3 +1,4 @@
+import "./report.css";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -119,7 +120,7 @@ export default async function ReportPage() {
         </div>
       </div>
 
-      <main className="bg-gray-50 min-h-screen">
+      <main className="report-surface min-h-screen">
         <div className="mx-auto max-w-2xl px-4 py-10">
           {isGuest && (
             <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
