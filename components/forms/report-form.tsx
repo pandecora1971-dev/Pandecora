@@ -78,6 +78,7 @@ const URGENCY_LEVELS: { value: string; label: string; dot: string }[] = [
 
 const REGULAR_ACCEPT = "image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain";
 const VIDEO_ACCEPT   = "video/mp4,video/quicktime,video/x-msvideo,video/webm,video/mpeg";
+const MIN_DESC_CHARS = 10;
 const MAX_DESC_CHARS = 5000;
 const MAX_LINKS      = 10;
 
@@ -225,6 +226,7 @@ function FileDropZone({
                 <p className="truncate text-sm font-medium text-[#25282b]">{f.displayName}</p>
                 <p className="text-xs text-[#7e7e7e]">{formatBytes(f.fileSize)}</p>
               </div>
+              <CompletionMark complete />
               <button
                 type="button" onClick={() => onFileRemove(idx)}
                 aria-label={`Remove ${f.displayName}`}
@@ -352,6 +354,7 @@ function VideoDropZone({
             <p className="truncate text-sm font-medium text-[#25282b]">{file.displayName}</p>
             <p className="text-xs text-[#7e7e7e]">{formatBytes(file.fileSize)}</p>
           </div>
+          <CompletionMark complete />
           <button type="button" onClick={() => onFileSet(null)} aria-label="Remove video"
             className="shrink-0 rounded-md p-1 text-gray-400 hover:bg-red-50 hover:text-[#e60000] transition-colors">
             <X size={14} />
@@ -366,6 +369,15 @@ function VideoDropZone({
 
 // ─── LinksList ────────────────────────────────────────────────────────────────
 
+function isEvidenceUrl(value: string) {
+  try {
+    const { protocol } = new URL(value.trim());
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 function LinksList({ links, onChange }: { links: string[]; onChange: (links: string[]) => void }) {
   function update(index: number, value: string) { const next = [...links]; next[index] = value; onChange(next); }
   function remove(index: number) { onChange(links.filter((_, i) => i !== index)); }
@@ -376,10 +388,11 @@ function LinksList({ links, onChange }: { links: string[]; onChange: (links: str
       {links.map((url, idx) => (
         <div key={idx} className="flex items-center gap-2">
           <input
-            type="url" value={url} onChange={(e) => update(idx, e.target.value)}
+            aria-label={`প্রমাণের লিঙ্ক ${idx + 1}`} type="url" value={url} onChange={(e) => update(idx, e.target.value)}
             placeholder="https://example.com/evidence"
-            className="flex-1 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-[#25282b] placeholder:text-gray-400 transition-all focus:border-[#e60000] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#e60000]/15"
+            className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-[#25282b] placeholder:text-gray-400 transition-all focus:border-[#e60000] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#e60000]/15"
           />
+          <CompletionMark complete={isEvidenceUrl(url)} />
           <button type="button" onClick={() => remove(idx)} aria-label="Remove link"
             className="rounded-md p-2 text-gray-400 hover:bg-red-50 hover:text-[#e60000] transition-colors">
             <Trash2 size={14} />
@@ -511,16 +524,41 @@ function Section({
 
 // ─── Field wrapper ────────────────────────────────────────────────────────────
 
-function Field({ label, labelBn, id, required, children }: { label: string; labelBn?: string; id: string; required?: boolean; children: React.ReactNode }) {
+function CompletionMark({ complete }: { complete: boolean }) {
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold text-[#25282b]">
-        {labelBn ?? label}
-        {labelBn && (
-          <span className="ml-1.5 text-xs font-normal text-[#7e7e7e]">({label})</span>
-        )}
-        {required && <span className="ml-0.5 text-[#e60000]">*</span>}
-      </label>
+    <span className="report-completion-slot" role="status">
+      {complete && (
+        <span className="report-completion-mark">
+          <Check size={14} strokeWidth={2.6} aria-hidden="true" />
+          <span className="sr-only">পূরণ হয়েছে</span>
+        </span>
+      )}
+    </span>
+  );
+}
+
+function Field({
+  label, labelBn, id, required, complete, children,
+}: {
+  label: string;
+  labelBn?: string;
+  id: string;
+  required?: boolean;
+  complete: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-w-0 space-y-1.5">
+      <div className="flex min-h-6 items-center justify-between gap-2">
+        <label htmlFor={id} className="block text-sm font-semibold text-[#25282b]">
+          {labelBn ?? label}
+          {labelBn && (
+            <span className="ml-1.5 text-xs font-normal text-[#7e7e7e]">({label})</span>
+          )}
+          {required && <span className="ml-0.5 text-[#e60000]">*</span>}
+        </label>
+        <CompletionMark complete={complete} />
+      </div>
       {children}
     </div>
   );
@@ -556,7 +594,7 @@ function AdditionalPartyCard({
       </div>
 
       <div className="px-5 py-4 space-y-4">
-        <Field label="Name" labelBn="নাম" id={`ap-name-${party.id}`}>
+        <Field label="Name" labelBn="নাম" id={`ap-name-${party.id}`} complete={Boolean(party.name.trim())}>
           <input
             id={`ap-name-${party.id}`} type="text" value={party.name}
             onChange={(e) => onUpdate({ name: e.target.value })}
@@ -565,7 +603,7 @@ function AdditionalPartyCard({
           />
         </Field>
 
-        <Field label="Role / Details" labelBn="পদবি / বিবরণ" id={`ap-details-${party.id}`}>
+        <Field label="Role / Details" labelBn="পদবি / বিবরণ" id={`ap-details-${party.id}`} complete={Boolean(party.details.trim())}>
           <textarea
             id={`ap-details-${party.id}`} rows={3} value={party.details}
             onChange={(e) => onUpdate({ details: e.target.value })}
@@ -777,7 +815,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
     if (!category)                        return "একটি বিভাগ নির্বাচন করুন।";
     if (!urgency)                         return "জরুরী স্তর নির্বাচন করুন।";
     if (!description.trim())              return "বিবরণ লেখা আবশ্যক।";
-    if (description.trim().length < 10)   return "বিবরণ কমপক্ষে ১০ অক্ষর হতে হবে।";
+    if (description.trim().length < MIN_DESC_CHARS)   return "বিবরণ কমপক্ষে ১০ অক্ষর হতে হবে।";
     if (description.length > MAX_DESC_CHARS)
       return `বিবরণ সর্বোচ্চ ${MAX_DESC_CHARS} অক্ষর হতে পারবে।`;
     if (!hasEvidenceEvidence)
@@ -837,7 +875,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
             <p className="text-sm text-[#6b6b6b]">
               চাইলে বিশ্ববিদ্যালয় বা কর্মক্ষেত্র বেছে নিন। নাম বা কর্মস্থল থেকে আপনার পরিচয় বোঝা যেতে পারে মনে হলে ফাঁকা রাখুন।
             </p>
-            <Field label="Institution type" labelBn="প্রতিষ্ঠানের ধরন" id="incidentSetting">
+            <Field label="Institution type" labelBn="প্রতিষ্ঠানের ধরন" id="incidentSetting" complete={Boolean(setting)}>
               <select id="incidentSetting" value={setting} className={fieldInput}
                 onChange={(e) => {
                   setSetting(e.target.value);
@@ -852,11 +890,11 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
             </Field>
             {(setting === "public" || setting === "private") && (
               <div className="grid gap-4">
-                <Field label="University" labelBn="বিশ্ববিদ্যালয়ের নাম" id="incidentUniversity">
+                <Field label="University" labelBn="বিশ্ববিদ্যালয়ের নাম" id="incidentUniversity" complete={Boolean(settingName && settingName !== "other")}>
                   <UniversityPicker universities={universities} value={settingName} onChange={setSettingName} />
                 </Field>
                 {settingName === "other" && (
-                  <Field label="University name" labelBn="বিশ্ববিদ্যালয়ের নাম লিখুন" id="customUniversity">
+                  <Field label="University name" labelBn="বিশ্ববিদ্যালয়ের নাম লিখুন" id="customUniversity" complete={Boolean(customUniversity.trim())}>
                     <input id="customUniversity" value={customUniversity} maxLength={150} className={fieldInput}
                       onChange={(e) => setCustomUniversity(e.target.value)} />
                   </Field>
@@ -864,7 +902,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
               </div>
             )}
             {setting === "workplace" && (
-              <Field label="Employment sector" labelBn="চাকরির খাত" id="workplaceSector">
+              <Field label="Employment sector" labelBn="চাকরির খাত" id="workplaceSector" complete={Boolean(workplaceSector)}>
                 <select id="workplaceSector" value={workplaceSector} className={fieldInput}
                   onChange={(e) => setWorkplaceSector(e.target.value)}>
                   <option value="">খাত বেছে নিন…</option>
@@ -875,7 +913,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
               </Field>
             )}
             {(setting === "workplace" || setting === "other") && (
-              <Field label="Organisation name" labelBn={setting === "workplace" ? "কর্মস্থলের নাম" : "প্রতিষ্ঠানের নাম"} id="incidentSettingName">
+              <Field label="Organisation name" labelBn={setting === "workplace" ? "কর্মস্থলের নাম" : "প্রতিষ্ঠানের নাম"} id="incidentSettingName" complete={Boolean(settingName.trim())}>
                 <input id="incidentSettingName" value={settingName} maxLength={150} className={fieldInput}
                   onChange={(e) => setSettingName(e.target.value)} placeholder="জানা থাকলে লিখুন" />
               </Field>
@@ -883,7 +921,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
           </fieldset>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Category" labelBn="বিভাগ" id="category" required>
+            <Field label="Category" labelBn="বিভাগ" id="category" required complete={Boolean(category)}>
               <select
                 id="category" value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -896,7 +934,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
               </select>
             </Field>
 
-            <Field label="Urgency" labelBn="জরুরী" id="urgency" required>
+            <Field label="Urgency" labelBn="জরুরী" id="urgency" required complete={Boolean(urgency)}>
               <select
                 id="urgency" value={urgency}
                 onChange={(e) => setUrgency(e.target.value)}
@@ -929,7 +967,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
             </div>
           )}
 
-          <Field label="Description" labelBn="বিবরণ" id="description" required>
+          <Field label="Description" labelBn="বিবরণ" id="description" required complete={description.replace(/[<>]/g, "").trim().length >= MIN_DESC_CHARS}>
             <>
               <textarea
                 id="description" rows={7} value={description}
@@ -994,7 +1032,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
             অভিযুক্তের নাম ও পদবি জানা থাকলে লিখুন। এই অংশে অন্তত একটি প্রাসঙ্গিক প্রমাণ দিতে হবে।
           </p>
 
-          <Field label="Accused Name" labelBn="অভিযুক্তের নাম" id="accusedName">
+          <Field label="Accused Name" labelBn="অভিযুক্তের নাম" id="accusedName" complete={Boolean(accusedName.trim())}>
             <input
               id="accusedName" type="text" value={accusedName}
               onChange={(e) => setAccusedName(e.target.value)}
@@ -1003,7 +1041,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
             />
           </Field>
 
-          <Field label="Role / Details" labelBn="পদবি / বিবরণ" id="accusedDetails">
+          <Field label="Role / Details" labelBn="পদবি / বিবরণ" id="accusedDetails" complete={Boolean(accusedDetails.trim())}>
             <textarea
               id="accusedDetails" rows={3} value={accusedDetails}
               onChange={(e) => setAccusedDetails(e.target.value)}
@@ -1124,12 +1162,12 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
 
               {identityMode === "contact" && (
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Name" labelBn="নাম" id="guestName">
+                  <Field label="Name" labelBn="নাম" id="guestName" complete={Boolean(guestName.trim())}>
                     <input id="guestName" type="text" value={guestName} maxLength={120}
                       onChange={(e) => setGuestName(e.target.value)}
                       placeholder="আপনার নাম (ঐচ্ছিক)" className={fieldInput} />
                   </Field>
-                  <Field label="Phone or Email" labelBn="ফোন বা ইমেইল" id="guestContact">
+                  <Field label="Phone or Email" labelBn="ফোন বা ইমেইল" id="guestContact" complete={Boolean(guestContact.trim())}>
                     <input id="guestContact" type="text" value={guestContact} maxLength={160}
                       onChange={(e) => setGuestContact(e.target.value)}
                       placeholder="01XXXXXXXXX বা email@example.com" className={fieldInput} />
@@ -1138,7 +1176,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
               )}
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Division" labelBn="বিভাগ (এলাকা)" id="guestDivision">
+                <Field label="Division" labelBn="বিভাগ (এলাকা)" id="guestDivision" complete={Boolean(guestDivision)}>
                   <select id="guestDivision" value={guestDivision}
                     onChange={(e) => { setGuestDivision(e.target.value); setGuestDistrict(""); }}
                     className={fieldInput}>
@@ -1146,7 +1184,7 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
                     {Object.keys(BANGLADESH_LOCATIONS).map((d) => <option key={d} value={d}>{d}</option>)}
                   </select>
                 </Field>
-                <Field label="District" labelBn="জেলা" id="guestDistrict">
+                <Field label="District" labelBn="জেলা" id="guestDistrict" complete={Boolean(guestDistrict)}>
                   <select id="guestDistrict" value={guestDistrict} disabled={!guestDivision}
                     onChange={(e) => setGuestDistrict(e.target.value)}
                     className={cn(fieldInput, "disabled:opacity-50")}>
