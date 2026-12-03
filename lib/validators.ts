@@ -309,6 +309,7 @@ export const incidentReportSchema = z.object({
     required_error: "Select an urgency level",
   }),
   description: ss(10, 10000),
+  incidentInstitution: sso(200),
   links: urlList.default([]),
   accusedName: sso(200),
   accusedDetails: sso(5000),

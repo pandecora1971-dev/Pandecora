@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL } from "@/lib/upload-limits";
+import { PUBLIC_UNIVERSITIES, PRIVATE_UNIVERSITIES, matchesUniversity } from "@/lib/report-universities";
 import { BANGLADESH_LOCATIONS } from "@/lib/bangladesh-locations";
 import { submitReport, saveDraft } from "@/app/(protected)/report/actions";
 import type { FileMetadata } from "@/app/(protected)/report/actions";
@@ -645,14 +646,18 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
   const [identityMode,     setIdentityMode]     = useState<"anonymous" | "contact">("anonymous");
   const [guestName,        setGuestName]        = useState("");
   const [guestContact,     setGuestContact]     = useState("");
-  const [guestInstitution, setGuestInstitution] = useState("");
+  const [setting, setSetting] = useState("");
+  const [settingName, setSettingName] = useState("");
+  const [universitySearch, setUniversitySearch] = useState("");
+  const [workplaceSector, setWorkplaceSector] = useState("");
+  const [customUniversity, setCustomUniversity] = useState("");
   const [guestDivision,    setGuestDivision]    = useState("");
   const [guestDistrict,    setGuestDistrict]    = useState("");
   const [honeypot,         setHoneypot]         = useState("");
   const errorRef = useRef<HTMLDivElement>(null);
 
   const hasChanges =
-    !!(category || urgency || description ||
+    !!(category || urgency || description || setting ||
        evidenceFiles.length || videoFile ||
        links.some((l) => l.trim()) ||
        accusedName || accusedDetails ||
@@ -734,6 +739,10 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
       additionalVideoFile: apVideo ? toMeta(apVideo) : undefined,
       additionalLinks:     apLinks,
       website:             honeypot || undefined,
+      incidentInstitution: setting === "workplace"
+        ? ["কর্মক্ষেত্র", workplaceSector, settingName.trim()].filter(Boolean).join(" · ")
+        : setting === "other" ? settingName.trim() || undefined
+        : (settingName === "other" ? customUniversity.trim() : settingName) || undefined,
       guest: isGuest ? {
         // Region is coarse and helps routing, so it is kept even when anonymous
         division:    guestDivision || undefined,
@@ -741,7 +750,6 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
         ...(identityMode === "contact" ? {
           name:        guestName.trim()        || undefined,
           contact:     guestContact.trim()     || undefined,
-          institution: guestInstitution.trim() || undefined,
         } : {}),
       } : undefined,
     };
@@ -755,7 +763,8 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
     setAdditionalParties([]);
     setError(null); setSuccessId(null); setTrackingCode(undefined);
     setIdentityMode("anonymous"); setGuestName(""); setGuestContact("");
-    setGuestInstitution(""); setGuestDivision(""); setGuestDistrict("");
+    setSetting(""); setSettingName(""); setUniversitySearch(""); setWorkplaceSector(""); setCustomUniversity("");
+    setGuestDivision(""); setGuestDistrict("");
   }
 
   const hasEvidenceEvidence =
@@ -799,6 +808,11 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
     });
   }
 
+  const universities = setting === "public" ? PUBLIC_UNIVERSITIES : PRIVATE_UNIVERSITIES;
+  const visibleUniversities = universities.filter((name) =>
+    name === settingName || matchesUniversity(name, universitySearch)
+  );
+
   return (
     <>
       {successId && <SuccessModal id={successId} trackingCode={trackingCode} onClose={resetForm} />}
@@ -819,6 +833,66 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
         {/* ── Section 1: Incident Details & Evidence ────────────────────── */}
         <Section number="1" title="Incident Details & Evidence" titleBn="ঘটনার বিবরণ ও প্রমাণ"
           evidenceRequired evidenceSatisfied={hasEvidenceEvidence}>
+
+          <fieldset className="mb-5 space-y-4 rounded-xl border border-gray-200 p-4">
+            <legend className="px-1 text-sm font-semibold text-[#25282b]">ঘটনার সঙ্গে সংশ্লিষ্ট প্রতিষ্ঠান (ঐচ্ছিক)</legend>
+            <p className="text-sm text-[#6b6b6b]">
+              চাইলে বিশ্ববিদ্যালয় বা কর্মক্ষেত্র বেছে নিন। নাম বা কর্মস্থল থেকে আপনার পরিচয় বোঝা যেতে পারে মনে হলে ফাঁকা রাখুন।
+            </p>
+            <Field label="Institution type" labelBn="প্রতিষ্ঠানের ধরন" id="incidentSetting">
+              <select id="incidentSetting" value={setting} className={fieldInput}
+                onChange={(e) => {
+                  setSetting(e.target.value);
+                  setSettingName(""); setUniversitySearch(""); setWorkplaceSector(""); setCustomUniversity("");
+                }}>
+                <option value="">প্রযোজ্য হলে বেছে নিন…</option>
+                <option value="public">পাবলিক বিশ্ববিদ্যালয়</option>
+                <option value="private">বেসরকারি বিশ্ববিদ্যালয়</option>
+                <option value="workplace">কর্মক্ষেত্র</option>
+                <option value="other">অন্য প্রতিষ্ঠান</option>
+              </select>
+            </Field>
+            {(setting === "public" || setting === "private") && (
+              <div className="grid gap-4">
+                <Field label="Search by name or initials" labelBn="বিশ্ববিদ্যালয় খুঁজুন" id="universitySearch">
+                  <input id="universitySearch" type="search" value={universitySearch} maxLength={100}
+                    onChange={(e) => setUniversitySearch(e.target.value)}
+                    placeholder="যেমন: NSTU, বুয়েট, North South" className={fieldInput} />
+                </Field>
+                <Field label="University" labelBn="বিশ্ববিদ্যালয়ের নাম" id="incidentUniversity">
+                  <select id="incidentUniversity" value={settingName} className={fieldInput}
+                    onChange={(e) => setSettingName(e.target.value)}>
+                    <option value="">{visibleUniversities.length ? "বিশ্ববিদ্যালয় বেছে নিন…" : "কোনো মিল পাওয়া যায়নি"}</option>
+                    {visibleUniversities.map((name) => <option key={name} value={name}>{name}</option>)}
+                    <option value="other">তালিকায় নেই — নাম লিখুন</option>
+                  </select>
+                </Field>
+                {settingName === "other" && (
+                  <Field label="University name" labelBn="বিশ্ববিদ্যালয়ের নাম লিখুন" id="customUniversity">
+                    <input id="customUniversity" value={customUniversity} maxLength={150} className={fieldInput}
+                      onChange={(e) => setCustomUniversity(e.target.value)} />
+                  </Field>
+                )}
+              </div>
+            )}
+            {setting === "workplace" && (
+              <Field label="Employment sector" labelBn="চাকরির খাত" id="workplaceSector">
+                <select id="workplaceSector" value={workplaceSector} className={fieldInput}
+                  onChange={(e) => setWorkplaceSector(e.target.value)}>
+                  <option value="">খাত বেছে নিন…</option>
+                  {["সরকারি", "স্বায়ত্তশাসিত বা রাষ্ট্রায়ত্ত", "বেসরকারি", "এনজিও বা উন্নয়ন সংস্থা", "আন্তর্জাতিক সংস্থা", "স্বনিয়োজিত বা অনানুষ্ঠানিক কাজ", "অন্যান্য"].map((sector) =>
+                    <option key={sector} value={sector}>{sector}</option>
+                  )}
+                </select>
+              </Field>
+            )}
+            {(setting === "workplace" || setting === "other") && (
+              <Field label="Organisation name" labelBn={setting === "workplace" ? "কর্মস্থলের নাম" : "প্রতিষ্ঠানের নাম"} id="incidentSettingName">
+                <input id="incidentSettingName" value={settingName} maxLength={150} className={fieldInput}
+                  onChange={(e) => setSettingName(e.target.value)} placeholder="জানা থাকলে লিখুন" />
+              </Field>
+            )}
+          </fieldset>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Category" labelBn="বিভাগ" id="category" required>
@@ -1072,13 +1146,6 @@ export function ReportForm({ isGuest = false }: { isGuest?: boolean }) {
                       onChange={(e) => setGuestContact(e.target.value)}
                       placeholder="01XXXXXXXXX বা email@example.com" className={fieldInput} />
                   </Field>
-                  <div className="sm:col-span-2">
-                    <Field label="Institution" labelBn="প্রতিষ্ঠান" id="guestInstitution">
-                      <input id="guestInstitution" type="text" value={guestInstitution} maxLength={200}
-                        onChange={(e) => setGuestInstitution(e.target.value)}
-                        placeholder="যে প্রতিষ্ঠানে ঘটনা ঘটেছে (ঐচ্ছিক)" className={fieldInput} />
-                    </Field>
-                  </div>
                 </div>
               )}
 

@@ -84,6 +84,7 @@ export interface ReportPayload {
   category:              string;
   urgencyLevel:          string;
   description:           string;
+  incidentInstitution?:  string;
   evidenceFiles:         FileMetadata[];
   videoFile?:            FileMetadata;
   links:                 string[];
@@ -264,6 +265,7 @@ async function persistReport(
     category:          payload.category,
     urgencyLevel:      payload.urgencyLevel,
     description:       payload.description,
+    incidentInstitution: payload.incidentInstitution ?? guest.institution,
     links:             payload.links.filter((l) => l.trim()),
     accusedName:       payload.accusedName    || undefined,
     accusedDetails:    payload.accusedDetails  || undefined,
@@ -341,7 +343,8 @@ async function persistReport(
 
   const gName = guest.name        ? encrypt(guest.name)        : null;
   const gCont = guest.contact     ? encrypt(guest.contact)     : null;
-  const gInst = guest.institution ? encrypt(guest.institution) : null;
+  // The legacy encrypted institution columns already hold the incident's institution.
+  const incidentInstitution = d.incidentInstitution ? encrypt(d.incidentInstitution) : null;
 
   // ── DB transaction — all-or-nothing ──────────────────────────────────────
   let submission: { id: string };
@@ -360,9 +363,9 @@ async function persistReport(
           encryptedGuestContact:     gCont?.ciphertext ?? null,
           guestContactIV:            gCont?.iv         ?? null,
           guestContactTag:           gCont?.tag        ?? null,
-          encryptedGuestInstitution: gInst?.ciphertext ?? null,
-          guestInstitutionIV:        gInst?.iv         ?? null,
-          guestInstitutionTag:       gInst?.tag        ?? null,
+          encryptedGuestInstitution: incidentInstitution?.ciphertext ?? null,
+          guestInstitutionIV:        incidentInstitution?.iv         ?? null,
+          guestInstitutionTag:       incidentInstitution?.tag        ?? null,
           guestDivision:             guest.division    ?? null,
           guestDistrict:             guest.district    ?? null,
 

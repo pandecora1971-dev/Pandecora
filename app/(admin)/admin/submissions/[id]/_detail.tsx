@@ -395,6 +395,11 @@ export default function SubmissionDetailClient({ submission, canDelete, canDownl
 
         {/* ══ ROW 2: Description — teal ══ */}
         <Card variant="teal" icon={<StickyNote size={14} />} title="Description">
+          {submission.incidentInstitution && (
+            <div className="mb-4">
+              <Field label="সংশ্লিষ্ট প্রতিষ্ঠান বা কর্মক্ষেত্র" value={submission.incidentInstitution} />
+            </div>
+          )}
           {submission.description ? (
             <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#25282b]">
               {submission.description}

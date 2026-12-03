@@ -65,6 +65,7 @@ export interface SubmissionDetail {
   category:     string;
   urgencyLevel: string;
   description:  string;
+  incidentInstitution: string | null;
   createdAt:    string; // ISO 8601
   updatedAt:    string;
 
@@ -160,6 +161,7 @@ export async function getSubmission(id: string): Promise<GetSubmissionResult> {
     category:     raw.category,
     urgencyLevel: raw.urgencyLevel,
     description:  safeDecrypt(raw.encryptedDescription || null, raw.descriptionIV || null, raw.descriptionTag || null) ?? "",
+    incidentInstitution: safeDecrypt(raw.encryptedGuestInstitution, raw.guestInstitutionIV, raw.guestInstitutionTag),
     createdAt:    raw.createdAt.toISOString(),
     updatedAt:    raw.updatedAt.toISOString(),
 
@@ -188,7 +190,7 @@ export async function getSubmission(id: string): Promise<GetSubmissionResult> {
       role:            "GUEST",
       institutionType: null,
       universityType:  null,
-      institutionName: safeDecrypt(raw.encryptedGuestInstitution, raw.guestInstitutionIV, raw.guestInstitutionTag),
+      institutionName: null,
       department:      null,
       division:        raw.guestDivision ?? "—",
       district:        raw.guestDistrict ?? "—",
