@@ -4,6 +4,7 @@
   isolation: isolate;
   background: #f5f5f5;
 }
+/* Texture artwork from OpenClipart via FreeSVG.org, CC0. */
 .report-doodles {
   display: none;
   position: absolute;
@@ -11,19 +12,13 @@
   width: calc((100% - 42rem) / 2);
   pointer-events: none;
   z-index: -1;
+  background-image: url("/images/report/curly-lines.webp");
   background-position: center top;
   background-repeat: repeat-y;
   background-size: max(340px, 100%) auto;
 }
-/* Texture artwork from OpenClipart via FreeSVG.org, CC0. */
-.report-doodles-left {
-  left: 0;
-  background-image: url("/images/report/curly-lines.webp");
-}
-.report-doodles-right {
-  right: 0;
-  background-image: url("/images/report/warped-boxes.webp");
-}
+.report-doodles-left { left: 0; }
+.report-doodles-right { right: 0; }
 @media (min-width: 900px) {
   .report-doodles { display: block; }
 }
